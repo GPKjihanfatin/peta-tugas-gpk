@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Tugas GPK · Arcamanik & Mandalajati</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">GPK</div>
+      <div>
+        <h1>Peta Tugas GPK</h1>
+        <p>Guru Pendidikan Khusus · Kec. Arcamanik &amp; Mandalajati, Kota Bandung</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <a href="#/pdbk" data-tab="pdbk" role="tab">Layanan PDBK</a>
+      <a href="#/pendampingan" data-tab="pendampingan" role="tab">Pendampingan Guru</a>
+      <a href="#/informasi" data-tab="informasi" role="tab">Informasi</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Tutup">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    Peta Tugas GPK · Data contoh, silakan sesuaikan di <code>js/data.js</code>.
+    Isian jadwal &amp; progres tersimpan di peramban (localStorage).
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
