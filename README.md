@@ -33,13 +33,28 @@ js/data.js      SEMUA DATA (sekolah, kunjungan, murid, modul kombel, tautan) -> 
 js/app.js       logika tampilan & navigasi
 ```
 
-## Mengubah data
+## Sumber data
 
-- **Nama sekolah dan data murid di `js/data.js` adalah data contoh.** Ganti dengan data resmi (Dapodik) dan hasil asesmen GPK.
-- Tanggal kunjungan Sep–Des 2026 ada di array `sekolahRaw`.
-- Modul kombel tiap bulan (materi pre-learning, kegiatan, produk) ada di `modulKombel`.
-- Tautan materi/literasi masih kosong (`link: ""`, tampil "Tautan menyusul"); isi dengan tautan Google Drive.
-- Di `checklist`, `drive` dan `form` sementara memakai tautan bit.ly yang sama. Bila ada tautan Drive terpisah, ganti nilai `drive`.
+Semua data ada di `js/data.js`, disalin dari:
+
+- **Google Sheets "Monitoring Akomodasi Kurikulum ULD 2026/2027"**
+  - `MASTER_SEKOLAH_FIX`: 73 sekolah (23 negeri, 50 swasta) di Arcamanik & Mandalajati.
+  - `MASTER_PDBK`: 62 PDBK di 14 sekolah (kelas, dasar penetapan, jenis layanan PPI / RPP Modifikasi, tanggal asesmen).
+  - `PROGSUS_GPK`: ringkasan tujuan & skor PPI.
+- **Google Sheets "Time Schedule GPK ULD 2026", lembar "Jihantu"**
+  - Tanggal deteksi dini saat MPLS (Juli 2026) di 23 sekolah negeri.
+  - Kunjungan GPK Sep–Des 2026 beserta kegiatannya.
+- **Checklist deteksi dini**: versi Google Drive (PDF ULD) dan versi Google Form (bit.ly).
+
+**Privasi:** murid hanya ditampilkan dengan **Kode PDBK**. Nama murid, nama file laporan,
+dan catatan kasus dari sheet sengaja tidak disalin.
+
+18 dari 23 sekolah negeri dihitung sebagai "dilayani GPK": 14 sekolah yang PDBK-nya tercatat di `MASTER_PDBK`
+ditambah 4 sekolah yang sudah dikunjungi untuk IAF tetapi PDBK-nya belum tercatat
+(SDN 140 Arcamanik, SMPN 59, SDN 046 Sindanglaya, SDN 084 Cikadut). Ubah daftar `layananGPK` bila perlu.
+
+Bila sheet diperbarui, salin perubahan ke `js/data.js` (array `sekolahRaw`, `deteksiDini`, `kunjunganRaw`, `muridRaw`).
+Tautan materi pra-learning dan literasi ULD masih kosong (`link: ""`, tampil "Tautan menyusul").
 
 ## Penyimpanan isian
 

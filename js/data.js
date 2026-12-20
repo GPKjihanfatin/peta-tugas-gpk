@@ -2,67 +2,170 @@
  * DATA APLIKASI PETA TUGAS GPK
  * Kecamatan Arcamanik & Mandalajati - Kota Bandung
  *
- * Semua data di file ini bisa diedit langsung. Nama sekolah dan data murid
- * di bawah ini adalah DATA CONTOH: ganti dengan data resmi (Dapodik) dan
- * data asesmen GPK yang sebenarnya. Identitas murid sengaja disamarkan
- * dengan kode (mis. ARC-01) untuk menjaga kerahasiaan data PDBK.
+ * Sumber data:
+ *  - Sekolah & PDBK : Google Sheets "Monitoring Akomodasi Kurikulum ULD 2026/2027"
+ *                     (lembar MASTER_SEKOLAH_FIX, MASTER_PDBK, PROGSUS_GPK)
+ *  - Kunjungan      : Google Sheets "Time Schedule GPK ULD 2026", lembar "Jihantu"
+ *
+ * PRIVASI: repositori ini publik. Murid hanya ditampilkan dengan Kode PDBK.
+ * Nama murid, nama file laporan, dan catatan kasus TIDAK disalin ke sini.
  * ========================================================================= */
 
 window.GPK_DATA = (function () {
   /* ---------------------------------------------------------------------
-   * 1. SEKOLAH
-   * Format baris:
-   * [id, nama, kecamatan, jenjang, status, dilayaniGPK, kunjungan Sep-Des 2026]
-   * kunjungan: tanggal kunjungan (YYYY-MM-DD) bulan Sep, Okt, Nov, Des 2026.
-   * Isi "" bila tidak ada kunjungan pada bulan tersebut.
+   * 1. SEKOLAH (MASTER_SEKOLAH_FIX)
+   * [kode, nama, jenjang, status, kecamatan]
    * ------------------------------------------------------------------- */
   const sekolahRaw = [
-    // ---- NEGERI - Kecamatan Arcamanik ----
-    ["sdn-ck1", "SDN Cisaranten Kulon 1", "Arcamanik", "SD", "Negeri", true, ["2026-09-02", "2026-10-07", "2026-11-04", "2026-12-02"]],
-    ["sdn-ck2", "SDN Cisaranten Kulon 2", "Arcamanik", "SD", "Negeri", true, ["2026-09-03", "2026-10-08", "2026-11-05", "2026-12-03"]],
-    ["sdn-ck3", "SDN Cisaranten Kulon 3", "Arcamanik", "SD", "Negeri", true, ["2026-09-09", "2026-10-14", "2026-11-11", "2026-12-09"]],
-    ["sdn-cbh1", "SDN Cisaranten Bina Harapan 1", "Arcamanik", "SD", "Negeri", true, ["2026-09-10", "2026-10-15", "2026-11-12", "2026-12-10"]],
-    ["sdn-cbh2", "SDN Cisaranten Bina Harapan 2", "Arcamanik", "SD", "Negeri", true, ["2026-09-16", "2026-10-21", "2026-11-18", ""]],
-    ["sdn-ce1", "SDN Cisaranten Endah 1", "Arcamanik", "SD", "Negeri", true, ["2026-09-17", "2026-10-22", "2026-11-19", "2026-12-11"]],
-    ["sdn-ce2", "SDN Cisaranten Endah 2", "Arcamanik", "SD", "Negeri", false, ["", "", "", ""]],
-    ["sdn-skm1", "SDN Sukamiskin 1", "Arcamanik", "SD", "Negeri", true, ["2026-09-23", "2026-10-28", "2026-11-25", "2026-12-16"]],
-    ["sdn-skm2", "SDN Sukamiskin 2", "Arcamanik", "SD", "Negeri", true, ["2026-09-24", "2026-10-29", "2026-11-26", "2026-12-17"]],
-    ["sdn-skm3", "SDN Sukamiskin 3", "Arcamanik", "SD", "Negeri", false, ["", "", "", ""]],
-    ["smpn-arc1", "SMPN Arcamanik 1", "Arcamanik", "SMP", "Negeri", true, ["2026-09-04", "2026-10-09", "2026-11-06", "2026-12-04"]],
-    ["smpn-arc2", "SMPN Arcamanik 2", "Arcamanik", "SMP", "Negeri", true, ["2026-09-11", "2026-10-16", "2026-11-13", ""]],
-    // ---- NEGERI - Kecamatan Mandalajati ----
-    ["sdn-jth1", "SDN Jatihandap 1", "Mandalajati", "SD", "Negeri", true, ["2026-09-07", "2026-10-05", "2026-11-02", "2026-12-07"]],
-    ["sdn-jth2", "SDN Jatihandap 2", "Mandalajati", "SD", "Negeri", true, ["2026-09-08", "2026-10-06", "2026-11-03", "2026-12-08"]],
-    ["sdn-kp1", "SDN Karang Pamulang 1", "Mandalajati", "SD", "Negeri", true, ["2026-09-14", "2026-10-12", "2026-11-09", "2026-12-14"]],
-    ["sdn-kp2", "SDN Karang Pamulang 2", "Mandalajati", "SD", "Negeri", false, ["", "", "", ""]],
-    ["sdn-sj1", "SDN Sindang Jaya 1", "Mandalajati", "SD", "Negeri", true, ["2026-09-15", "2026-10-13", "2026-11-10", "2026-12-15"]],
-    ["sdn-sj2", "SDN Sindang Jaya 2", "Mandalajati", "SD", "Negeri", false, ["", "", "", ""]],
-    ["sdn-pi1", "SDN Pasir Impun 1", "Mandalajati", "SD", "Negeri", true, ["2026-09-21", "2026-10-19", "2026-11-16", ""]],
-    ["sdn-pi2", "SDN Pasir Impun 2", "Mandalajati", "SD", "Negeri", true, ["2026-09-22", "2026-10-20", "2026-11-17", "2026-12-18"]],
-    ["sdn-pi3", "SDN Pasir Impun 3", "Mandalajati", "SD", "Negeri", false, ["", "", "", ""]],
-    ["smpn-mdj1", "SMPN Mandalajati 1", "Mandalajati", "SMP", "Negeri", true, ["2026-09-25", "2026-10-23", "2026-11-20", "2026-12-04"]],
-    ["smpn-mdj2", "SMPN Mandalajati 2", "Mandalajati", "SMP", "Negeri", true, ["2026-09-28", "2026-10-26", "2026-11-23", ""]],
-    // ---- SWASTA - Kecamatan Arcamanik ----
-    ["tk-arc1", "TK Swasta Arcamanik A", "Arcamanik", "TK", "Swasta", false, ["2026-09-18", "", "2026-11-27", ""]],
-    ["sd-arc-s1", "SD Swasta Arcamanik A", "Arcamanik", "SD", "Swasta", false, ["2026-09-29", "2026-10-30", "", "2026-12-01"]],
-    ["sd-arc-s2", "SD Swasta Arcamanik B", "Arcamanik", "SD", "Swasta", false, ["", "2026-10-27", "", ""]],
-    ["sd-arc-s3", "SD Swasta Arcamanik C", "Arcamanik", "SD", "Swasta", false, ["2026-09-30", "", "2026-11-24", ""]],
-    ["smp-arc-s1", "SMP Swasta Arcamanik A", "Arcamanik", "SMP", "Swasta", false, ["", "2026-10-02", "", "2026-12-11"]],
-    ["smp-arc-s2", "SMP Swasta Arcamanik B", "Arcamanik", "SMP", "Swasta", false, ["", "", "", ""]],
-    // ---- SWASTA - Kecamatan Mandalajati ----
-    ["tk-mdj1", "TK Swasta Mandalajati A", "Mandalajati", "TK", "Swasta", false, ["2026-09-01", "", "2026-11-30", ""]],
-    ["sd-mdj-s1", "SD Swasta Mandalajati A", "Mandalajati", "SD", "Swasta", false, ["2026-09-24", "2026-10-30", "", "2026-12-14"]],
-    ["sd-mdj-s2", "SD Swasta Mandalajati B", "Mandalajati", "SD", "Swasta", false, ["", "2026-10-01", "2026-11-26", ""]],
-    ["sd-mdj-s3", "SD Swasta Mandalajati C", "Mandalajati", "SD", "Swasta", false, ["", "", "", ""]],
-    ["smp-mdj-s1", "SMP Swasta Mandalajati A", "Mandalajati", "SMP", "Swasta", false, ["2026-09-29", "", "2026-11-25", ""]],
-    ["smp-mdj-s2", "SMP Swasta Mandalajati B", "Mandalajati", "SMP", "Swasta", false, ["", "2026-10-23", "", ""]],
+    // ---- SD Negeri Arcamanik ----
+    ["SD-ARC-01", "SDN 141 Lokajaya", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-02", "SDN 180 Prakarsa Nugraha", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-03", "SDN 181 Sukamiskin", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-04", "SDN 244 Guruminda", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-05", "SDN 198 Mekarjaya", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-06", "SDN 226 Arcamanik Endah", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-07", "SDN 004 Cisaranten Kulon", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-08", "SDN 057 Binaharapan", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-09", "SDN 101 Sukakarya", "SD", "Negeri", "Arcamanik"],
+    ["SD-ARC-10", "SDN 140 Arcamanik", "SD", "Negeri", "Arcamanik"],
+    // ---- SD Negeri Mandalajati ----
+    ["SD-MND-01", "SDN 068 Sindanglaya", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-02", "SDN 175 Tanjakan", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-03", "SDN 046 Sindanglaya", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-04", "SDN 231 Sukaasih", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-05", "SDN 009 Cikadut", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-06", "SDN 055 Jatihandap", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-07", "SDN 084 Cikadut", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-08", "SDN 165 Jatihandap", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-09", "SDN 174 Pasir Impun", "SD", "Negeri", "Mandalajati"],
+    ["SD-MND-10", "SDN 243 Cicabe", "SD", "Negeri", "Mandalajati"],
+    // ---- SMP Negeri ----
+    ["SMP-ARC-01", "SMPN 17", "SMP", "Negeri", "Arcamanik"],
+    ["SMP-MND-01", "SMPN 59", "SMP", "Negeri", "Mandalajati"],
+    ["SMP-MND-02", "SMPN 53", "SMP", "Negeri", "Mandalajati"],
+    // ---- TK Swasta ----
+    ["TK-ARC-01", "TK Nadak Putih", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-02", "TK Bintang Madani", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-03", "TK Bunda Asuh Nanda", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-04", "TK Eka Saputra", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-05", "TK Islam Cendekia Muda", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-06", "TK IT Permata Bunda", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-07", "TK Kasanda", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-08", "TK Kemala Bhayangkari 21", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-09", "TK Larissa", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-10", "TK Luqmanul Hakim Insan Madani", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-11", "TK Aisyiyah 22", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-12", "TK Al Biruni Griya Carak", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-13", "TK Al Fath Kawali", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-14", "TK Al-Hambra", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-15", "TK Al-Ihsan Islamic School", "TK", "Swasta", "Arcamanik"],
+    ["TK-ARC-16", "TK Nusa Indah", "TK", "Swasta", "Arcamanik"],
+    ["TK-MND-01", "TK Abatatsa Daarul Ulum", "TK", "Swasta", "Mandalajati"],
+    ["TK-MND-02", "TK Al-Hadi", "TK", "Swasta", "Mandalajati"],
+    ["TK-MND-03", "TK Al-Ikhlas", "TK", "Swasta", "Mandalajati"],
+    ["TK-MND-04", "TK Baitul Maqdis", "TK", "Swasta", "Mandalajati"],
+    ["TK-MND-05", "TK Deviana Giri Mande", "TK", "Swasta", "Mandalajati"],
+    // ---- SD Swasta ----
+    ["SD-ARC-11", "SD Muhammadiyah 7", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-12", "SD El Fitra", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-13", "SD Bintang Madani", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-14", "SD Cerdas Muthahhari", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-15", "SD Islam Cendekia Muda", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-16", "SD Islam Nurul Amanah", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-17", "SD Al-Ihsan Islamic School", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-18", "SD Islam Terpadu Amanah Ummah", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-19", "SD Islam Terpadu Luqmanul Hakim", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-20", "SD Mutiara Bunda", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-21", "SD Plus Al Ghifari", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-22", "SD Rabbani", "SD", "Swasta", "Arcamanik"],
+    ["SD-ARC-23", "SD Rancakusumba", "SD", "Swasta", "Arcamanik"],
+    ["SD-MND-11", "SD Abu Azis", "SD", "Swasta", "Mandalajati"],
+    ["SD-MND-12", "SD Al-Irhaam Global Islamic School", "SD", "Swasta", "Mandalajati"],
+    ["SD-MND-13", "SD Al-Quran", "SD", "Swasta", "Mandalajati"],
+    ["SD-MND-14", "SD Tunas Unggul", "SD", "Swasta", "Mandalajati"],
+    // ---- SMP Swasta ----
+    ["SMP-ARC-02", "SMP PGRI 8", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-03", "SMP Mutiara Bunda", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-04", "SMP Plus Al Ghifari", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-05", "SMP Surya Kencana Bhakti", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-06", "SMP Tahfizhul Quran Amanah Ummah", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-07", "SMP Bahtera", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-08", "SMP Binaharapan", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-09", "SMP Bintang Madani", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-10", "SMP Islam Terpadu Luqmanul Hakim", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-11", "SMP Langlangbuana 2", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-ARC-12", "SMP Muhammadiyah 9", "SMP", "Swasta", "Arcamanik"],
+    ["SMP-MND-03", "SMP Al Hadi Bandung", "SMP", "Swasta", "Mandalajati"],
   ];
 
-  const sekolah = sekolahRaw.map(([id, nama, kecamatan, jenjang, status, dilayaniGPK, kunjungan]) => ({
-    id, nama, kecamatan, jenjang, status, dilayaniGPK, kunjungan,
-  }));
+  /* Deteksi dini (pendampingan MPLS, Juli 2026 - Time Schedule "Jihantu") */
+  const deteksiDini = {
+    "SD-MND-08": "2026-07-15", "SD-MND-02": "2026-07-15", "SMP-MND-01": "2026-07-15",
+    "SD-MND-10": "2026-07-16", "SD-MND-09": "2026-07-16", "SMP-MND-02": "2026-07-16",
+    "SD-MND-01": "2026-07-17", "SD-MND-03": "2026-07-17", "SMP-ARC-01": "2026-07-17",
+    "SD-ARC-04": "2026-07-20", "SD-ARC-09": "2026-07-20", "SD-ARC-02": "2026-07-20", "SD-MND-06": "2026-07-20",
+    "SD-ARC-07": "2026-07-21", "SD-ARC-03": "2026-07-21", "SD-ARC-01": "2026-07-21",
+    "SD-ARC-10": "2026-07-22", "SD-ARC-08": "2026-07-22", "SD-MND-04": "2026-07-22",
+    "SD-MND-05": "2026-07-23", "SD-MND-07": "2026-07-23", "SD-ARC-06": "2026-07-23", "SD-ARC-05": "2026-07-23",
+  };
 
-  /* Bulan jadwal kunjungan */
+  /* Sekolah negeri yang sudah mendapat layanan IAF + PPI/RPP Modifikasi oleh GPK
+   * (18 dari 23). Empat sekolah terakhir sudah dikunjungi untuk IAF tetapi
+   * PDBK-nya belum tercatat di MASTER_PDBK. */
+  const layananGPK = [
+    "SD-ARC-01", "SD-ARC-02", "SD-ARC-03", "SD-ARC-05", "SD-ARC-08", "SD-ARC-09", "SMP-ARC-01",
+    "SD-MND-02", "SD-MND-04", "SD-MND-05", "SD-MND-06", "SD-MND-09", "SD-MND-10", "SMP-MND-02",
+    "SD-ARC-10", "SMP-MND-01", "SD-MND-03", "SD-MND-07",
+  ];
+
+  /* ---------------------------------------------------------------------
+   * 2. KUNJUNGAN GPK SEP-DES 2026 (Time Schedule GPK ULD 2026 - "Jihantu")
+   * [tanggal, [kode sekolah], kegiatan]
+   * Lokasi di luar daftar sekolah (SMPN 13/43/49/58, SDN 052/172/268, PKBM,
+   * kantor) tidak dimasukkan.
+   * ------------------------------------------------------------------- */
+  const kunjunganRaw = [
+    ["2026-09-08", ["SMP-MND-02", "SMP-MND-01"], "IAF"],
+    ["2026-09-09", ["SMP-ARC-01", "SD-ARC-10"], "IAF"],
+    ["2026-09-11", ["SD-MND-09", "SD-MND-10"], "IAF"],
+    ["2026-09-15", ["SD-ARC-03", "SD-ARC-09"], "IAF"],
+    ["2026-09-16", ["SD-MND-10", "SMP-MND-01"], "IAF"],
+    ["2026-09-17", ["SD-ARC-10"], "IAF"],
+    ["2026-09-22", ["SMP-MND-02", "SD-MND-09"], "IAF & Penyampaian Hasil IAF"],
+    ["2026-09-29", ["SD-ARC-03", "SD-ARC-09"], "IAF"],
+    ["2026-09-30", ["SD-MND-05"], "IAF"],
+    ["2026-10-01", ["SD-ARC-10"], "IAF"],
+    ["2026-10-07", ["SD-MND-04", "SD-MND-06"], "IAF"],
+    ["2026-10-08", ["SD-ARC-02", "SD-ARC-01"], "IAF"],
+    ["2026-10-09", ["SD-ARC-08"], "Penyampaian Hasil IAF"],
+    ["2026-10-13", ["SD-ARC-05"], "IAF"],
+    ["2026-10-20", ["SD-MND-04"], "Penyampaian Hasil IAF & Penguatan Guru"],
+    ["2026-10-21", ["SD-MND-10", "SD-MND-09", "SD-MND-05", "SD-ARC-02"], "IAF"],
+    ["2026-10-23", ["SD-MND-02"], "IAF"],
+    ["2026-10-28", ["SD-ARC-09"], "Penyampaian Hasil IAF"],
+    ["2026-10-29", ["SD-MND-09"], "IAF"],
+    ["2026-11-04", ["SMP-MND-01"], "Penguatan Guru (Layanan Pendidikan Inklusif)"],
+    ["2026-11-05", ["SD-MND-10"], "Penyampaian Hasil IAF"],
+    ["2026-11-06", ["SD-MND-09"], "Penyampaian Hasil IAF"],
+    ["2026-11-09", ["SMP-MND-01"], "Penyampaian Hasil IAF"],
+    ["2026-11-10", ["SD-MND-05", "SD-MND-10"], "Penyampaian Hasil IAF"],
+    ["2026-11-11", ["SMP-ARC-01"], "Penyampaian Hasil IAF"],
+    ["2026-11-17", ["SD-ARC-05"], "Penyampaian Hasil IAF"],
+    ["2026-11-30", ["SMP-ARC-01"], "Konsultasi Kasus"],
+    ["2026-12-01", ["SD-MND-09"], "Penyampaian Hasil IAF"],
+    ["2026-12-02", ["SD-MND-02"], "Penyampaian Hasil IAF"],
+    ["2026-12-03", ["SD-ARC-08"], "IAF"],
+    ["2026-12-04", ["SD-ARC-08", "SD-MND-09"], "IAF & Pendampingan Observasi Mahasiswa UPI"],
+    ["2026-12-08", ["SD-MND-07", "SMP-ARC-01"], "IAF & IAF Homevisit"],
+    ["2026-12-09", ["SMP-MND-01", "SD-ARC-09"], "IAF"],
+    ["2026-12-10", ["SD-MND-04"], "IAF"],
+    ["2026-12-11", ["SD-MND-09"], "IAF & Pendampingan Mahasiswa UPI"],
+    ["2026-12-15", ["SD-MND-03", "SD-ARC-09"], "IAF & Penyampaian Hasil"],
+    ["2026-12-16", ["SD-ARC-08", "SD-MND-06"], "Penyampaian & Pengiriman Hasil IAF"],
+    ["2026-12-17", ["SD-MND-07"], "Penyampaian & Pengiriman Hasil IAF"],
+    ["2026-12-18", ["SD-MND-04", "SD-MND-03"], "Penyampaian & Pengiriman Hasil IAF"],
+  ];
+
   const bulanLalu = [
     { key: "2026-09", label: "Sep 2026" },
     { key: "2026-10", label: "Okt 2026" },
@@ -76,118 +179,112 @@ window.GPK_DATA = (function () {
     { key: "2027-05", label: "Mei 2027" },
   ];
 
-  /* ---------------------------------------------------------------------
-   * 2. PROFIL IAF (template per jenis hambatan) - dipakai untuk profil murid
-   * ------------------------------------------------------------------- */
-  const profilIAF = {
-    "Hambatan Belajar Spesifik (Disleksia)": {
-      kekuatan: "Pemahaman lisan baik, kosakata lisan kaya, kreatif dalam menggambar.",
-      kebutuhan: "Kesulitan decoding kata, membaca lambat, sering tertukar huruf b/d.",
-      gaya: "Visual-kinestetik",
-      rekomendasi: "Teks berhuruf besar & spasi lebar, audio book, waktu tambahan saat asesmen.",
-    },
-    "Hambatan Belajar Spesifik (Diskalkulia)": {
-      kekuatan: "Kemampuan verbal dan sosial baik, rajin mengikuti instruksi.",
-      kebutuhan: "Kesulitan konsep bilangan, nilai tempat, dan operasi hitung bersusun.",
-      gaya: "Konkret-manipulatif",
-      rekomendasi: "Media konkret (blok dienes, garis bilangan), soal bertahap, kalkulator untuk soal cerita.",
-    },
-    "ADHD": {
-      kekuatan: "Energik, antusias, cepat menangkap informasi visual menarik.",
-      kebutuhan: "Rentang perhatian pendek, sulit duduk lama, impulsif saat diskusi.",
-      gaya: "Kinestetik",
-      rekomendasi: "Tugas dipecah kecil, jeda gerak tiap 10–15 menit, tempat duduk dekat guru, token ekonomi.",
-    },
-    "Autisme": {
-      kekuatan: "Daya ingat visual kuat, minat khusus mendalam, teliti pada rutinitas.",
-      kebutuhan: "Komunikasi sosial, transisi kegiatan, sensitivitas sensori (suara bising).",
-      gaya: "Visual-terstruktur",
-      rekomendasi: "Jadwal visual, social story, peringatan sebelum transisi, area tenang di kelas.",
-    },
-    "Hambatan Intelektual Ringan": {
-      kekuatan: "Mau berusaha, senang kegiatan praktik dan bernyanyi.",
-      kebutuhan: "Pemahaman konsep abstrak, memori kerja, kemandirian menyelesaikan tugas.",
-      gaya: "Konkret-pengulangan",
-      rekomendasi: "Modifikasi tujuan pembelajaran (CP disederhanakan), pembelajaran fungsional, pengulangan.",
-    },
-    "Lambat Belajar (Slow Learner)": {
-      kekuatan: "Patuh, kooperatif, baik dalam keterampilan praktis.",
-      kebutuhan: "Butuh waktu lebih lama memahami materi, nilai di bawah KKTP di beberapa mapel.",
-      gaya: "Visual-konkret",
-      rekomendasi: "Remedial terjadwal, peta konsep, tutor sebaya, penyederhanaan soal.",
-    },
-    "Hambatan Penglihatan (Low Vision)": {
-      kekuatan: "Pendengaran dan daya ingat auditori baik, aktif bertanya.",
-      kebutuhan: "Akses bacaan cetak kecil dan tulisan di papan tulis.",
-      gaya: "Auditori",
-      rekomendasi: "Huruf diperbesar (min. 18pt), duduk paling depan, kaca pembesar, materi digital.",
-    },
-    "Hambatan Pendengaran": {
-      kekuatan: "Pengamatan visual tajam, rapi, mandiri dalam tugas tertulis.",
-      kebutuhan: "Menangkap instruksi lisan dan diskusi kelompok.",
-      gaya: "Visual",
-      rekomendasi: "Guru berbicara menghadap murid, instruksi tertulis, isyarat/BISINDO dasar, teks pada video.",
-    },
-    "Hambatan Emosi & Perilaku": {
-      kekuatan: "Berbakat di olahraga, mampu memimpin bila diberi peran.",
-      kebutuhan: "Regulasi emosi, mudah frustrasi, konflik dengan teman.",
-      gaya: "Kinestetik",
-      rekomendasi: "Kesepakatan perilaku, pojok tenang, penguatan positif, koordinasi dengan orang tua/BK.",
-    },
-  };
+  const sekolah = sekolahRaw.map(([id, nama, jenjang, status, kecamatan]) => {
+    const kunjungan = {};
+    bulanLalu.forEach((b) => (kunjungan[b.key] = []));
+    kunjunganRaw.forEach(([tgl, kode, kegiatan]) => {
+      if (kode.includes(id)) kunjungan[tgl.slice(0, 7)].push({ tgl, kegiatan });
+    });
+    return {
+      id, nama, jenjang, status, kecamatan,
+      deteksiDini: deteksiDini[id] || "",
+      dilayaniGPK: layananGPK.includes(id),
+      kunjungan,
+    };
+  });
 
   /* ---------------------------------------------------------------------
-   * 3. MURID PDBK (data contoh, anonim)
-   * [kode, idSekolah, kelas, fase, hambatan, deteksiDini, iaf, ppi]
-   * status: "Selesai" | "Proses" | "Belum"
+   * 3. MURID PDBK (MASTER_PDBK) - hanya kode, tanpa nama
+   * [kodePDBK, kelas, dasarPenetapan, jenisLayanan, buktiDukung, tanggalAsesmen]
+   * jenisLayanan: "PPI" | "RPP Modifikasi"
+   * Catatan: kode SD-MND-05-M040 dan SD-MND-06-M040 tercatat ganda di sheet.
    * ------------------------------------------------------------------- */
+  const G = "Rekomendasi GPK", P = "Psikolog", PPI = "PPI", RPP = "RPP Modifikasi";
+  const PR = "Psikotes (proses)", HP = "Hasil pemeriksaan psikolog", DK = "Dokter", NO = "-";
   const muridRaw = [
-    ["ARC-01", "sdn-ck1", "1", "A", "Hambatan Belajar Spesifik (Disleksia)", "Selesai", "Selesai", "Selesai"],
-    ["ARC-02", "sdn-ck1", "3", "B", "ADHD", "Selesai", "Selesai", "Proses"],
-    ["ARC-03", "sdn-ck2", "2", "A", "Autisme", "Selesai", "Selesai", "Selesai"],
-    ["ARC-04", "sdn-ck2", "4", "B", "Lambat Belajar (Slow Learner)", "Selesai", "Proses", "Belum"],
-    ["ARC-05", "sdn-ck3", "5", "C", "Hambatan Belajar Spesifik (Diskalkulia)", "Selesai", "Selesai", "Proses"],
-    ["ARC-06", "sdn-cbh1", "1", "A", "Hambatan Intelektual Ringan", "Selesai", "Selesai", "Selesai"],
-    ["ARC-07", "sdn-cbh1", "6", "C", "Hambatan Penglihatan (Low Vision)", "Selesai", "Selesai", "Selesai"],
-    ["ARC-08", "sdn-cbh2", "3", "B", "Hambatan Emosi & Perilaku", "Selesai", "Proses", "Belum"],
-    ["ARC-09", "sdn-ce1", "2", "A", "ADHD", "Selesai", "Selesai", "Proses"],
-    ["ARC-10", "sdn-ce1", "4", "B", "Hambatan Belajar Spesifik (Disleksia)", "Selesai", "Selesai", "Selesai"],
-    ["ARC-11", "sdn-skm1", "5", "C", "Lambat Belajar (Slow Learner)", "Selesai", "Selesai", "Proses"],
-    ["ARC-12", "sdn-skm2", "1", "A", "Autisme", "Selesai", "Proses", "Belum"],
-    ["ARC-13", "sdn-skm2", "3", "B", "Hambatan Pendengaran", "Selesai", "Selesai", "Selesai"],
-    ["ARC-14", "smpn-arc1", "7", "D", "Hambatan Belajar Spesifik (Diskalkulia)", "Selesai", "Selesai", "Selesai"],
-    ["ARC-15", "smpn-arc1", "8", "D", "Autisme", "Selesai", "Selesai", "Proses"],
-    ["ARC-16", "smpn-arc2", "7", "D", "Lambat Belajar (Slow Learner)", "Selesai", "Proses", "Belum"],
-    ["MDJ-01", "sdn-jth1", "2", "A", "Hambatan Intelektual Ringan", "Selesai", "Selesai", "Selesai"],
-    ["MDJ-02", "sdn-jth1", "5", "C", "ADHD", "Selesai", "Selesai", "Proses"],
-    ["MDJ-03", "sdn-jth2", "3", "B", "Hambatan Belajar Spesifik (Disleksia)", "Selesai", "Selesai", "Selesai"],
-    ["MDJ-04", "sdn-kp1", "1", "A", "Autisme", "Selesai", "Selesai", "Proses"],
-    ["MDJ-05", "sdn-kp1", "4", "B", "Hambatan Emosi & Perilaku", "Selesai", "Proses", "Belum"],
-    ["MDJ-06", "sdn-sj1", "6", "C", "Lambat Belajar (Slow Learner)", "Selesai", "Selesai", "Selesai"],
-    ["MDJ-07", "sdn-pi1", "2", "A", "Hambatan Pendengaran", "Selesai", "Selesai", "Proses"],
-    ["MDJ-08", "sdn-pi2", "3", "B", "Hambatan Belajar Spesifik (Diskalkulia)", "Selesai", "Selesai", "Selesai"],
-    ["MDJ-09", "sdn-pi2", "5", "C", "Hambatan Intelektual Ringan", "Selesai", "Proses", "Belum"],
-    ["MDJ-10", "smpn-mdj1", "8", "D", "Hambatan Penglihatan (Low Vision)", "Selesai", "Selesai", "Selesai"],
-    ["MDJ-11", "smpn-mdj1", "9", "D", "ADHD", "Selesai", "Selesai", "Proses"],
-    ["MDJ-12", "smpn-mdj2", "7", "D", "Hambatan Belajar Spesifik (Disleksia)", "Selesai", "Proses", "Belum"],
+    ["SD-ARC-01-M001", 4, G, PPI, PR, "2026-10-08"],
+    ["SD-ARC-01-M002", 4, G, PPI, PR, "2026-10-08"],
+    ["SD-ARC-01-M003", 4, G, PPI, PR, "2026-10-08"],
+    ["SD-ARC-02-M004", 3, G, PPI, NO, "2026-10-21"],
+    ["SD-ARC-02-M005", 3, G, PPI, NO, "2026-10-21"],
+    ["SD-ARC-02-M006", 4, G, PPI, NO, "2026-10-21"],
+    ["SD-ARC-03-M007", 4, G, PPI, NO, "2026-09-15"],
+    ["SD-ARC-03-M008", 5, P, PPI, PR, "2026-09-15"],
+    ["SD-ARC-03-M009", 6, P, PPI, HP, "2026-09-15"],
+    ["SD-ARC-03-M010", 4, G, PPI, PR, "2026-09-15"],
+    ["SD-ARC-05-M011", 4, G, PPI, NO, "2026-10-13"],
+    ["SD-ARC-08-M012", 2, G, PPI, NO, "2026-10-09"],
+    ["SD-ARC-09-M013", 3, P, PPI, NO, "2026-09-29"],
+    ["SD-ARC-09-M014", 3, P, PPI, NO, "2026-09-29"],
+    ["SD-ARC-09-M015", 3, P, PPI, NO, "2026-09-29"],
+    ["SD-ARC-09-M016", 1, P, RPP, NO, "2026-09-15"],
+    ["SD-ARC-09-M017", 1, P, RPP, NO, "2026-09-15"],
+    ["SMP-ARC-01-M018", 9, G, RPP, NO, "2026-09-09"],
+    ["SMP-ARC-01-M019", 7, G, PPI, NO, "2026-09-09"],
+    ["SMP-ARC-01-M020", 8, G, PPI, NO, "2026-09-09"],
+    ["SMP-ARC-01-M021", 8, P, PPI, PR, "2026-09-09"],
+    ["SMP-ARC-01-M022", 8, P, PPI, PR, "2026-09-09"],
+    ["SMP-ARC-01-M023", 7, G, PPI, NO, "2026-09-24"],
+    ["SMP-ARC-01-M024", 8, G, PPI, NO, "2026-09-09"],
+    ["SMP-ARC-01-M025", 7, G, PPI, NO, "2026-09-24"],
+    ["SMP-ARC-01-M026", 7, P, PPI, PR, "2026-09-24"],
+    ["SD-MND-02-M027", 3, G, RPP, NO, "2026-10-23"],
+    ["SD-MND-02-M028", 6, G, PPI, NO, "2026-10-23"],
+    ["SD-MND-02-M029", 6, G, PPI, NO, "2026-10-23"],
+    ["SD-MND-02-M030", 5, G, RPP, NO, "2026-10-23"],
+    ["SD-MND-02-M031", 3, G, PPI, NO, "2026-10-23"],
+    ["SD-MND-04-M032", 5, G, PPI, NO, "2026-10-07"],
+    ["SD-MND-04-M033", 4, G, RPP, NO, "2026-10-07"],
+    ["SD-MND-04-M034", 1, G, RPP, NO, "2026-10-07"],
+    ["SD-MND-04-M035", 1, P, RPP, PR, "2026-10-07"],
+    ["SD-MND-05-M036", 4, G, PPI, NO, "2026-09-30"],
+    ["SD-MND-05-M037", 4, G, RPP, NO, "2026-09-30"],
+    ["SD-MND-05-M038", 6, G, PPI, NO, "2026-10-21"],
+    ["SD-MND-05-M039", 5, G, PPI, NO, "2026-10-21"],
+    ["SD-MND-05-M040", 4, G, PPI, NO, "2026-09-30"],
+    ["SD-MND-06-M040", 6, P, PPI, HP, "2026-10-07"],
+    ["SD-MND-06-M041", 3, G, RPP, NO, "2026-10-07"],
+    ["SD-MND-06-M042", 6, G, PPI, NO, "2026-10-07"],
+    ["SD-MND-06-M043", 6, G, PPI, NO, "2026-10-07"],
+    ["SD-MND-06-M044", 3, G, PPI, NO, "2026-10-07"],
+    ["SD-MND-09-M045", 6, G, PPI, PR, "2026-10-29"],
+    ["SD-MND-09-M046", 6, G, PPI, PR, "2026-10-29"],
+    ["SD-MND-09-M047", 2, G, PPI, NO, "2026-09-11"],
+    ["SD-MND-09-M048", 4, G, PPI, PR, "2026-09-11"],
+    ["SD-MND-09-M049", 6, G, PPI, PR, "2026-10-21"],
+    ["SD-MND-09-M050", 6, G, PPI, PR, "2026-10-29"],
+    ["SD-MND-09-M051", 3, G, PPI, DK, "2026-09-11"],
+    ["SD-MND-09-M052", 1, G, PPI, NO, "2026-09-11"],
+    ["SD-MND-09-M053", 2, G, PPI, DK, "2026-10-29"],
+    ["SD-MND-10-M054", 3, G, PPI, NO, "2026-09-11"],
+    ["SD-MND-10-M055", 3, G, PPI, NO, "2026-10-21"],
+    ["SD-MND-10-M056", 2, G, RPP, NO, "2026-09-16"],
+    ["SMP-MND-02-M057", 9, G, PPI, NO, "2026-09-08"],
+    ["SMP-MND-02-M058", 8, G, PPI, NO, "2026-09-08"],
+    ["SMP-MND-02-M059", 8, P, PPI, HP, "2026-09-08"],
+    ["SMP-MND-02-M060", 9, G, PPI, NO, "2026-09-08"],
+    ["SMP-MND-02-M061", 9, G, PPI, NO, "2026-09-08"],
   ];
 
-  const ppiFokus = {
-    "Hambatan Intelektual Ringan": "Modifikasi (tujuan & materi disederhanakan)",
-    "Lambat Belajar (Slow Learner)": "Substitusi & akomodasi waktu",
-    "Autisme": "Akomodasi lingkungan & strategi visual",
-    "ADHD": "Akomodasi strategi & manajemen kelas",
-    "Hambatan Emosi & Perilaku": "Akomodasi perilaku & program BK",
-    "Hambatan Penglihatan (Low Vision)": "Akomodasi media (cetak besar/digital)",
-    "Hambatan Pendengaran": "Akomodasi komunikasi (visual/isyarat)",
-    "Hambatan Belajar Spesifik (Disleksia)": "Akomodasi literasi & asesmen lisan",
-    "Hambatan Belajar Spesifik (Diskalkulia)": "Akomodasi numerasi & media konkret",
+  const faseKelas = (k) => (k <= 2 ? "A" : k <= 4 ? "B" : k <= 6 ? "C" : "D");
+
+  /* Ringkasan PPI dari lembar PROGSUS_GPK (periode 2025/2026 Sem. Genap) */
+  const progsus = {
+    "SD-MND-09-M047": [
+      { tgl: "2026-02-02", tujuan: "Menjelaskan nama-nama bagian tubuh", awal: "3 (Bantuan Verbal)", akhir: "4 (Mandiri)" },
+      { tgl: "2026-02-24", tujuan: "Latihan perabaan (berjalan di berbagai permukaan)", awal: "3 (Bantuan Verbal)", akhir: "4 (Mandiri)" },
+      { tgl: "2026-02-26", tujuan: "Latihan perabaan (tekstur, ukuran, bentuk)", awal: "2 (Bantuan Fisik)", akhir: "3 (Bantuan Verbal)" },
+      { tgl: "2026-03-03", tujuan: "Konsep dasar orientasi dan mobilitas", awal: "1 (Verbal + Fisik)", akhir: "2 (Bantuan Fisik)" },
+      { tgl: "2026-03-05", tujuan: "Menetapkan posisi diri dengan indera yang masih berfungsi", awal: "2 (Bantuan Fisik)", akhir: "3 (Bantuan Verbal)" },
+      { tgl: "2026-03-12", tujuan: "Kesiapan belajar membaca & menulis Braille", awal: "1 (Verbal + Fisik)", akhir: "2 (Bantuan Fisik)" },
+    ],
   };
 
-  const murid = muridRaw.map(([kode, idSekolah, kelas, fase, hambatan, deteksi, iaf, ppi]) => ({
-    kode, idSekolah, kelas, fase, hambatan, deteksi, iaf, ppi,
-    profil: profilIAF[hambatan],
-    fokusPPI: ppiFokus[hambatan],
+  const murid = muridRaw.map(([kode, kelas, dasar, layanan, bukti, tglAsesmen], i) => ({
+    uid: `${kode}#${i}`,
+    kode, kelas, fase: faseKelas(kelas), dasar, layanan, bukti, tglAsesmen,
+    idSekolah: kode.replace(/-M\d+$/, ""),
+    progsus: progsus[kode] || null,
   }));
 
   /* ---------------------------------------------------------------------
@@ -294,20 +391,22 @@ window.GPK_DATA = (function () {
   ];
 
   /* Checklist deteksi dini.
-   * form  : versi digital (Google Form, hasil realtime)
-   * drive : versi unduh (Google Drive, dikerjakan manual) — tautan bit.ly
-   *         yang sama dipakai sementara; ganti bila ada tautan Drive terpisah. */
+   * drive : versi unduh (PDF di Google Drive ULD, dikerjakan manual)
+   * form  : versi digital (Google Form, hasil realtime) */
   const checklist = [
     { jenjang: "TK / PAUD", fase: "Fase Fondasi", warna: "pre",
-      form: "https://bit.ly/ScreeningFasePondasi_ULD", drive: "https://bit.ly/ScreeningFasePondasi_ULD",
+      drive: "https://drive.google.com/file/d/1jrkWcr1_eJqfY9daqAlOYp47msh0Hyqt/view?usp=sharing",
+      form: "https://bit.ly/ScreeningFasePondasi_ULD",
       preview: ["Perkembangan motorik kasar & halus", "Bahasa & komunikasi", "Interaksi sosial-emosional",
         "Perhatian & perilaku", "Kemandirian (bina diri)"] },
-    { jenjang: "SD", fase: "Fase A–C", warna: "collab",
-      form: "https://bit.ly/ScreeningFaseSD_ULD", drive: "https://bit.ly/ScreeningFaseSD_ULD",
+    { jenjang: "SD", fase: "Fase A, B dan C", warna: "collab",
+      drive: "https://drive.google.com/file/d/16Yi2u07TTg_w-rQmbmG01M57X5NgCD_R/view?usp=sharing",
+      form: "https://bit.ly/ScreeningFaseSD_ULD",
       preview: ["Kemampuan membaca & menulis", "Kemampuan berhitung", "Perhatian & konsentrasi",
         "Perilaku & emosi", "Penglihatan, pendengaran & motorik"] },
     { jenjang: "SMP", fase: "Fase D", warna: "post",
-      form: "https://bit.ly/ScreeningFaseD_ULD", drive: "https://bit.ly/ScreeningFaseD_ULD",
+      drive: "https://drive.google.com/file/d/1oUQ9aSwQrDP-RezCWBDeV_LMliBmm1QP/view?usp=sharing",
+      form: "https://bit.ly/ScreeningFaseD_ULD",
       preview: ["Literasi & numerasi fungsional", "Fungsi eksekutif (organisasi, memori kerja)",
         "Sosial-emosional & perilaku", "Komunikasi", "Sensori & motorik"] },
   ];

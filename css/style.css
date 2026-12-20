@@ -188,3 +188,4 @@ td.center, th.center { text-align: center; }
 }
 
 #sekBody td:nth-child(2) { min-width: 210px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; max-width: 130px; }

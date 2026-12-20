@@ -4,7 +4,7 @@
   const app = document.getElementById("app");
   const modal = document.getElementById("modal");
   const modalBody = document.getElementById("modal-body");
-  const STORE_KEY = "peta-tugas-gpk:v1";
+  const STORE_KEY = "peta-tugas-gpk:v2";
 
   /* ---------------- state (localStorage) ---------------- */
   const state = load();
@@ -48,77 +48,84 @@
   function viewPDBK() {
     const negeri = D.sekolah.filter((s) => s.status === "Negeri");
     const dilayani = negeri.filter((s) => s.dilayaniGPK);
+    const deteksi = negeri.filter((s) => s.deteksiDini);
     const m = D.murid;
-    const c = (k) => m.filter((x) => x[k] === "Selesai").length;
+    const nPPI = m.filter((x) => x.layanan === "PPI").length;
+    const nRPP = m.filter((x) => x.layanan === "RPP Modifikasi").length;
+    const sekolahPDBK = negeri.filter((s) => m.some((x) => x.idSekolah === s.id));
 
     app.innerHTML = `
       <section class="section">
         <h2>Layanan PDBK</h2>
         <p class="lead">Data murid berkebutuhan khusus (PDBK) yang telah mendapat layanan GPK: deteksi dini,
-        Identifikasi &amp; Asesmen Fungsional (IAF) berupa profil murid, dan rencana program Adaptasi Kurikulum / PPI
-        di <b>${dilayani.length} dari ${negeri.length}</b> sekolah negeri Kec. Arcamanik &amp; Mandalajati.</p>
+        Identifikasi &amp; Asesmen Fungsional (IAF) berupa profil murid, dan rencana program Adaptasi Kurikulum
+        (RPP Modifikasi) / PPI di <b>${dilayani.length} dari ${negeri.length}</b> sekolah negeri Kec. Arcamanik &amp; Mandalajati.</p>
         <div class="grid g4">
-          ${stat(`${dilayani.length}/${negeri.length}`, "Sekolah negeri dilayani GPK", pct(dilayani.length, negeri.length))}
-          ${stat(c("deteksi"), "Murid selesai deteksi dini", pct(c("deteksi"), m.length))}
-          ${stat(c("iaf"), "Profil murid (IAF) selesai", pct(c("iaf"), m.length))}
-          ${stat(c("ppi"), "Rencana Adaptasi Kurikulum/PPI selesai", pct(c("ppi"), m.length))}
+          ${stat(`${deteksi.length}/${negeri.length}`, "Sekolah negeri sudah deteksi dini (MPLS Juli 2026)", pct(deteksi.length, negeri.length))}
+          ${stat(`${dilayani.length}/${negeri.length}`, "Sekolah negeri dilayani IAF & PPI oleh GPK", pct(dilayani.length, negeri.length))}
+          ${stat(m.length, `PDBK dengan profil murid (IAF) di ${sekolahPDBK.length} sekolah`, 100)}
+          ${stat(`${nPPI} · ${nRPP}`, "Rencana layanan: PPI · RPP Modifikasi", pct(nPPI, m.length))}
         </div>
       </section>
 
       <section class="section">
-        <h3>Sebaran per sekolah</h3>
+        <h3>Sebaran per sekolah negeri</h3>
         <div class="table-wrap"><table>
-          <thead><tr><th>#</th><th>Sekolah</th><th>Kecamatan</th><th>Jenjang</th><th class="center">Jumlah PDBK</th>
-          <th class="center">Deteksi Dini</th><th class="center">IAF</th><th class="center">PPI</th><th>Layanan GPK</th></tr></thead>
+          <thead><tr><th>#</th><th>Kode</th><th>Sekolah</th><th>Kec.</th><th>Deteksi Dini</th><th class="center">PDBK (IAF)</th>
+          <th class="center">PPI</th><th class="center">RPP Modifikasi</th><th>Layanan GPK</th></tr></thead>
           <tbody>${negeri.map((s, i) => {
             const ms = m.filter((x) => x.idSekolah === s.id);
-            const k = (key) => ms.filter((x) => x[key] === "Selesai").length;
+            const k = (l) => ms.filter((x) => x.layanan === l).length;
+            const dash = '<span class="dash">–</span>';
+            const lay = !s.dilayaniGPK ? '<span class="badge b-no">Baru deteksi dini</span>'
+              : ms.length ? '<span class="badge b-gpk">IAF &amp; PPI</span>' : '<span class="badge b-warn">IAF berjalan</span>';
             return `<tr>
-              <td>${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(s.kecamatan)}</td><td>${esc(s.jenjang)}</td>
-              <td class="center">${ms.length || '<span class="dash">–</span>'}</td>
-              <td class="center">${ms.length ? `${k("deteksi")}/${ms.length}` : '<span class="dash">–</span>'}</td>
-              <td class="center">${ms.length ? `${k("iaf")}/${ms.length}` : '<span class="dash">–</span>'}</td>
-              <td class="center">${ms.length ? `${k("ppi")}/${ms.length}` : '<span class="dash">–</span>'}</td>
-              <td>${s.dilayaniGPK ? '<span class="badge b-gpk">Dilayani</span>' : '<span class="badge b-no">Belum</span>'}</td>
-            </tr>`;
+              <td>${i + 1}</td><td><small>${esc(s.id)}</small></td><td>${esc(s.nama)}</td><td>${esc(s.kecamatan)}</td>
+              <td>${s.deteksiDini ? `<span class="badge b-ok">✓ ${fmtDate(s.deteksiDini)}</span>` : dash}</td>
+              <td class="center">${ms.length || dash}</td><td class="center">${k("PPI") || dash}</td><td class="center">${k("RPP Modifikasi") || dash}</td>
+              <td>${lay}</td></tr>`;
           }).join("")}</tbody>
         </table></div>
+        <p class="lead" style="margin-top:8px;font-size:.85rem">"IAF berjalan": sekolah sudah dikunjungi untuk IAF, data PDBK belum tercatat di MASTER_PDBK.</p>
       </section>
 
       <section class="section">
         <h3>Data murid PDBK</h3>
+        <p class="lead">Ditampilkan dengan Kode PDBK saja untuk menjaga kerahasiaan identitas murid.</p>
         <div class="toolbar">
-          <input id="q" type="search" placeholder="Cari kode, sekolah, atau hambatan…" />
+          <input id="q" type="search" placeholder="Cari kode PDBK atau sekolah…" />
           <select id="fKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
-          <select id="fSek"><option value="">Semua sekolah</option>${dilayani.map((s) => `<option value="${s.id}">${esc(s.nama)}</option>`).join("")}</select>
-          <select id="fPpi"><option value="">Semua status PPI</option><option>Selesai</option><option>Proses</option><option>Belum</option></select>
+          <select id="fSek"><option value="">Semua sekolah</option>${sekolahPDBK.map((s) => `<option value="${s.id}">${esc(s.nama)}</option>`).join("")}</select>
+          <select id="fLay"><option value="">Semua jenis layanan</option><option>PPI</option><option>RPP Modifikasi</option></select>
         </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Kode</th><th>Sekolah</th><th>Kelas / Fase</th><th>Hambatan (hasil asesmen)</th>
-          <th class="center">Deteksi Dini</th><th class="center">IAF (Profil)</th><th class="center">Adaptasi Kurikulum / PPI</th><th></th></tr></thead>
+          <thead><tr><th>Kode PDBK</th><th>Sekolah</th><th>Kelas / Fase</th><th>Dasar Penetapan</th>
+          <th class="center">Deteksi Dini</th><th class="center">IAF (Profil Murid)</th><th class="center">Adaptasi Kurikulum / PPI</th><th></th></tr></thead>
           <tbody id="muridBody"></tbody>
         </table></div>
       </section>`;
 
-    const q = app.querySelector("#q"), fKec = app.querySelector("#fKec"), fSek = app.querySelector("#fSek"), fPpi = app.querySelector("#fPpi");
+    const q = app.querySelector("#q"), fKec = app.querySelector("#fKec"), fSek = app.querySelector("#fSek"), fLay = app.querySelector("#fLay");
     const body = app.querySelector("#muridBody");
     function render() {
       const t = q.value.toLowerCase();
       const rows = m.filter((x) => {
         const s = sekolahById[x.idSekolah];
-        return (!fKec.value || s.kecamatan === fKec.value) && (!fSek.value || s.id === fSek.value) && (!fPpi.value || x.ppi === fPpi.value) &&
-          (!t || [x.kode, s.nama, x.hambatan].join(" ").toLowerCase().includes(t));
+        return (!fKec.value || s.kecamatan === fKec.value) && (!fSek.value || s.id === fSek.value) && (!fLay.value || x.layanan === fLay.value) &&
+          (!t || [x.kode, s.nama].join(" ").toLowerCase().includes(t));
       });
       body.innerHTML = rows.length ? rows.map((x) => {
         const s = sekolahById[x.idSekolah];
         return `<tr>
           <td><b>${esc(x.kode)}</b></td><td>${esc(s.nama)}<br><small style="color:var(--muted)">${esc(s.kecamatan)}</small></td>
-          <td>Kelas ${esc(x.kelas)} · Fase ${esc(x.fase)}</td><td>${esc(x.hambatan)}</td>
-          <td class="center">${statusBadge(x.deteksi)}</td><td class="center">${statusBadge(x.iaf)}</td><td class="center">${statusBadge(x.ppi)}</td>
-          <td><button class="btn sm ghost" data-profil="${esc(x.kode)}">Profil</button></td></tr>`;
+          <td>Kelas ${esc(x.kelas)} · Fase ${esc(x.fase)}</td><td>${esc(x.dasar)}</td>
+          <td class="center">${statusBadge("Selesai")}</td>
+          <td class="center">${statusBadge("Selesai")}<br><small style="color:var(--muted)">${fmtDate(x.tglAsesmen)}</small></td>
+          <td class="center"><span class="badge ${x.layanan === "PPI" ? "b-neg" : "b-sw"}">${esc(x.layanan)}</span></td>
+          <td><button class="btn sm ghost" data-profil="${esc(x.uid)}">Profil</button></td></tr>`;
       }).join("") : `<tr><td colspan="8" class="empty">Tidak ada data yang cocok.</td></tr>`;
     }
-    [q, fKec, fSek, fPpi].forEach((el) => el.addEventListener("input", render));
+    [q, fKec, fSek, fLay].forEach((el) => el.addEventListener("input", render));
     body.addEventListener("click", (e) => {
       const b = e.target.closest("[data-profil]"); if (b) showProfil(b.dataset.profil);
     });
@@ -129,24 +136,26 @@
     return `<div class="card stat"><div class="num">${num}</div><div class="lbl">${esc(lbl)}</div><div class="bar"><span style="width:${p}%"></span></div></div>`;
   }
 
-  function showProfil(kode) {
-    const x = D.murid.find((m) => m.kode === kode); const s = sekolahById[x.idSekolah]; const p = x.profil || {};
+  function showProfil(uid) {
+    const x = D.murid.find((m) => m.uid === uid); const s = sekolahById[x.idSekolah];
     openModal(`
       <h2 id="modal-title">Profil Murid · ${esc(x.kode)}</h2>
-      <p class="lead">${esc(s.nama)} · Kelas ${esc(x.kelas)} (Fase ${esc(x.fase)})</p>
-      <h3>1. Deteksi Dini ${statusBadge(x.deteksi)}</h3>
-      <p style="margin-top:0">Skrining menggunakan checklist deteksi dini jenjang ${esc(s.jenjang)} oleh guru kelas &amp; GPK.</p>
-      <h3>2. Identifikasi &amp; Asesmen Fungsional (IAF) ${statusBadge(x.iaf)}</h3>
+      <p class="lead">${esc(s.nama)} · Kelas ${esc(x.kelas)} (Fase ${esc(x.fase)}) · Kec. ${esc(s.kecamatan)}</p>
+      <h3>1. Deteksi Dini ${statusBadge("Selesai")}</h3>
+      <p style="margin-top:0">Checklist deteksi dini saat MPLS${s.deteksiDini ? `, ${fmtDate(s.deteksiDini)} 2026` : ""}.</p>
+      <h3>2. Identifikasi &amp; Asesmen Fungsional (IAF) ${statusBadge("Selesai")}</h3>
       <dl class="kv">
-        <dt>Hambatan</dt><dd>${esc(x.hambatan)}</dd>
-        <dt>Kekuatan</dt><dd>${esc(p.kekuatan)}</dd>
-        <dt>Kebutuhan</dt><dd>${esc(p.kebutuhan)}</dd>
-        <dt>Gaya belajar</dt><dd>${esc(p.gaya)}</dd>
-        <dt>Rekomendasi</dt><dd>${esc(p.rekomendasi)}</dd>
+        <dt>Tanggal asesmen</dt><dd>${fmtDate(x.tglAsesmen)} ${x.tglAsesmen.slice(0, 4)}</dd>
+        <dt>Dasar penetapan</dt><dd>${esc(x.dasar)}</dd>
+        <dt>Bukti dukung</dt><dd>${esc(x.bukti)}</dd>
+        <dt>Profil murid</dt><dd>Laporan IAF tersedia (dokumen di folder GPK)</dd>
       </dl>
-      <h3>3. Rencana Adaptasi Kurikulum / PPI ${statusBadge(x.ppi)}</h3>
-      <dl class="kv"><dt>Fokus adaptasi</dt><dd>${esc(x.fokusPPI)}</dd>
-      <dt>Penyusun</dt><dd>GPK bersama guru kelas/mapel &amp; orang tua</dd></dl>`);
+      <h3>3. Rencana Adaptasi Kurikulum / PPI</h3>
+      <dl class="kv"><dt>Jenis layanan</dt><dd><span class="badge ${x.layanan === "PPI" ? "b-neg" : "b-sw"}">${esc(x.layanan)}</span></dd>
+      <dt>Penyusun</dt><dd>GPK bersama guru kelas/mapel &amp; orang tua</dd></dl>
+      ${x.progsus ? `<h3>Catatan Program Khusus (PPI) · 2025/2026 Sem. Genap</h3>
+        <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Tujuan PPI</th><th>Skor awal</th><th>Skor akhir</th></tr></thead>
+        <tbody>${x.progsus.map((p) => `<tr><td>${fmtDate(p.tgl)}</td><td>${esc(p.tujuan)}</td><td>${esc(p.awal)}</td><td>${esc(p.akhir)}</td></tr>`).join("")}</tbody></table></div>` : ""}`);
   }
 
   /* =====================================================================
@@ -174,7 +183,7 @@
       <section class="section">
         <h3>Daftar sekolah &amp; jadwal kunjungan GPK</h3>
         <div class="legend">
-          <span><span class="date-chip">Sep–Des 2026</span> kunjungan yang sudah berjalan</span>
+          <span><span class="date-chip">Sep–Des 2026</span> kunjungan yang sudah berjalan (arahkan kursor ke tanggal untuk melihat kegiatan)</span>
           <span><span class="badge b-warn">Feb–Mei 2027</span> rencana kunjungan (isi tanggal, tersimpan otomatis)</span>
         </div>
         <div class="toolbar">
@@ -211,7 +220,7 @@
             <small style="color:var(--muted)">${esc(s.jenjang)}</small></td>
           <td>${esc(s.kecamatan)}</td>
           <td><span class="badge ${s.status === "Negeri" ? "b-neg" : "b-sw"}">${esc(s.status)}</span></td>
-          ${s.kunjungan.map((d) => `<td>${d ? `<span class="date-chip">${fmtDate(d)}</span>` : '<span class="dash">–</span>'}</td>`).join("")}
+          ${D.bulanLalu.map((b) => { const v = s.kunjungan[b.key]; return `<td>${v.length ? `<div class="chips">${v.map((k) => `<span class="date-chip" title="${esc(k.kegiatan)}">${fmtDate(k.tgl)}</span>`).join("")}</div>` : '<span class="dash">–</span>'}</td>`; }).join("")}
           ${D.bulanRencana.map((b) => {
             const v = state.visits[s.id]?.[b.key] || "";
             return `<td><input type="date" class="visit-input ${v ? "filled" : ""}" data-sid="${s.id}" data-bulan="${b.key}"
@@ -259,9 +268,10 @@
         <div>
           <h2>${esc(s.nama)}</h2>
           <p class="lead" style="margin:0">Kec. ${esc(s.kecamatan)} · ${esc(s.jenjang)} ${esc(s.status)}
-            ${s.dilayaniGPK ? ` · <span class="badge b-gpk">Layanan PDBK GPK</span> · ${pdbk.length} murid PDBK` : ""}</p>
+            ${s.dilayaniGPK ? ` · <span class="badge b-gpk">Layanan PDBK GPK</span> · ${pdbk.length} PDBK tercatat` : ""}</p>
           <div class="mini-visits">
-            ${D.bulanLalu.map((b, i) => `<span class="date-chip">${b.label}: ${s.kunjungan[i] ? fmtDate(s.kunjungan[i]) : "–"}</span>`).join("")}
+            ${s.deteksiDini ? `<span class="badge b-ok">Deteksi dini: ${fmtDate(s.deteksiDini)} 2026</span>` : ""}
+            ${D.bulanLalu.flatMap((b) => s.kunjungan[b.key]).map((k) => `<span class="date-chip">${fmtDate(k.tgl)} · ${esc(k.kegiatan)}</span>`).join("") || '<span class="badge b-no">Belum ada kunjungan Sep–Des 2026</span>'}
             ${D.bulanRencana.map((b) => { const v = state.visits[s.id]?.[b.key]; return `<span class="badge ${v ? "b-warn" : "b-no"}">${b.label}: ${v ? fmtDate(v) : "belum dijadwalkan"}</span>`; }).join("")}
           </div>
         </div>
