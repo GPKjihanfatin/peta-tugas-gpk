@@ -23,6 +23,23 @@ h3{color:var(--navy);margin:20px 0 8px;font-size:1rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
 .tile b{display:block;font-size:1.7rem;color:var(--navy)}
 .tile span{font-size:.8rem;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;margin:12px 0 6px}
+.fstage{background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.fstage.s2{border-top-color:#4a6fc4}.fstage.s3{border-top-color:var(--blue)}
+.fhead{display:flex;align-items:center;gap:10px}
+.fnum{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.s2 .fnum{background:#4a6fc4}.s3 .fnum{background:var(--blue);color:var(--ink)}
+.fhead h4{margin:0;font-size:.95rem;color:var(--navy);line-height:1.25}
+.fbig{font-size:1.6rem;font-weight:700;color:var(--navy);line-height:1}
+.fbig small{display:block;font-size:.72rem;font-weight:400;color:var(--muted);margin-top:4px}
+.fsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.fsteps li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.76rem;color:var(--navy);font-weight:600}
+.fsteps li.next{background:#fff;border-style:dashed;color:var(--muted);font-weight:400}
+.fsteps li+li::before{content:"›";margin-right:6px;color:var(--blue);font-weight:700}
+.farrow{display:flex;align-items:center;justify-content:center}
+.farrow svg{width:34px;height:34px}
+.fwho{font-size:.76rem;color:var(--muted);margin:0}
+@media(max-width:820px){.flow{grid-template-columns:1fr}.farrow{transform:rotate(90deg);height:30px}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 select,input[type=search],input[type=number],input[type=text],textarea{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 button.btn,a.btn{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:9px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
@@ -84,6 +101,24 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
   <h2>Layanan PDBK</h2>
   <p class="sub">Alur: deteksi dini → IAF (identifikasi &amp; asesmen fungsional) menghasilkan profil murid → rencana program adaptasi kurikulum / PPI oleh GPK. Hanya angka per sekolah; tidak ada nama murid.</p>
   <div class="tiles" id="pdbkTiles"></div>
+  <h3>Alur layanan PDBK</h3>
+  <p class="sub" style="margin-bottom:0">Tiga tahap yang dipantau di halaman ini. Angka di tiap kartu sama dengan ringkasan di atas.</p>
+  <div class="flow" id="pdbkFlow">
+   <div class="fstage s1"><div class="fhead"><span class="fnum">1</span><h4>Terdeteksi dini</h4></div>
+    <div class="fbig" id="flow1">–<small>murid diskrining checklist deteksi dini</small></div>
+    <ul class="fsteps"><li>Deteksi dini</li></ul>
+    <p class="fwho">Checklist Pondasi / SD / Fase D. Hasilnya bukan diagnosis, hanya dasar langkah berikutnya.</p></div>
+    <div class="farrow" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="fstage s2"><div class="fhead"><span class="fnum">2</span><h4>Teridentifikasi &amp; diasesmen</h4></div>
+    <div class="fbig" id="flow2">–<small>murid berprofil (hasil IAF)</small></div>
+    <ul class="fsteps"><li>Identifikasi</li><li>Asesmen fungsional</li><li>Profil murid</li></ul>
+    <p class="fwho">Profil murid adalah laporan hasil identifikasi dan asesmen fungsional.</p></div>
+    <div class="farrow" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="fstage s3"><div class="fhead"><span class="fnum">3</span><h4>Akomodasi kurikulum / PPI</h4></div>
+    <div class="fbig" id="flow3">–<small>dokumen program murid berprofil</small></div>
+    <ul class="fsteps"><li>Akomodasi / PPI</li><li class="next">Pelaksanaan</li><li class="next">Penilaian</li><li class="next">Rapor</li></ul>
+    <p class="fwho">Akomodasi hanya untuk murid yang sudah berprofil. Pelaksanaan sampai pelaporan e-Rapor dipantau di semester 2 (Feb–Mei 2027).</p></div>
+  </div>
   <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Halaman ini hanya untuk dilihat (tanpa fitur edit). Angka per sekolah untuk kolom IAF, PPI, dan RPP modifikasi dihitung dari tab MASTER_PDBK (jumlah baris per sekolah, per 20 Des 2026); angka 0 pada sekolah negeri berarti belum tercatat di MASTER_PDBK. Kolom deteksi dini = jumlah entri di berkas Hasil Deteksi Dini ULD per 20 Des 2026 (hitungan otomatis dari nama sekolah yang diketik bebas, jadi bisa meleset sedikit). Sekolah yang tidak muncul di berkas itu dibiarkan kosong, dan angka kecil (mis. SDN 046, 174, 243, SMPN 53, 59) kemungkinan belum lengkap karena hasilnya disimpan di berkas lain. Sel kosong berarti <i>belum ada data</i>. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
   <div class="tools">
     <select id="pdbkKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
@@ -336,6 +371,7 @@ function renderPdbk(){
    ["Dokumen program murid berprofil","51 PPI · 11 RPP modifikasi","bukan tanda layanan sudah berjalan"]
   ];
   $("#pdbkTiles").innerHTML=T.map(t=>`<div class="card tile"><b>${t[1]}</b>${t[0]}<br><span>${t[2]}</span></div>`).join("");
+  $("#flow1").firstChild.textContent=T[1][1];$("#flow2").firstChild.textContent=T[2][1];$("#flow3").firstChild.textContent=T[3][1];
   const q=$("#pdbkQ").value.toLowerCase(),k=$("#pdbkKec").value;
   const rows=S.sekolah.filter(s=>(!k||s.kec===k)&&s.nama.toLowerCase().includes(q));
   const cell=(s,f)=>s[f]===""?'<span class="empty">–</span>':esc(s[f]);
