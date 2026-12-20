@@ -163,22 +163,125 @@ const CHECKLISTS=[
 ];
 const LITERASI=[]; // {judul,url}
 
-// Sekolah negeri yang namanya sudah tercatat. Lengkapi hingga 23 SDN/SMPN dan tambahkan swasta/TK lewat Mode Edit atau di sini.
+// Daftar sekolah dari tab MASTER_SEKOLAH_FIX (Monitoring Akomodasi Kurikulum ULD 2026/2027): 23 SDN/SMPN + swasta & TK (pemetaan data saja).
 const SEKOLAH_AWAL=[
- {id:"N01",nama:"SDN 244 Guruminda",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N02",nama:"SDN 226 Arcamanik Endah",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"N03",nama:"SDN 004 Cisaranten Kulon",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"N04",nama:"SDN 068 Sindanglaya",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N05",nama:"SDN 165 Jatihandap",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N06",nama:"SDN 243 Cicabe",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N07",nama:"SDN 174 Pasir Impun",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N08",nama:"SDN 198 Mekarjaya",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N09",nama:"SDN 057 Binaharapan",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N10",nama:"SDN 055 Jatihandap",kec:"",status:"Negeri",jenjang:"SD"},
- {id:"N11",nama:"SDN 180 Prakarsa Nugraha",kec:"",status:"Negeri",jenjang:"SD"}
+ {id:"TK-ARC-01",nama:"TK Nadak Putih",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-02",nama:"TK Bintang Madani",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-03",nama:"TK Bunda Asuh Nanda",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-04",nama:"TK Eka Saputra",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-05",nama:"TK Islam Cendekia Muda",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-06",nama:"TK IT Permata Bunda",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-07",nama:"TK Kasanda",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-08",nama:"TK Kemala Bhayangkari 21",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-09",nama:"TK Larissa",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-10",nama:"TK Luqmanul Hakim Insan Madani",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-11",nama:"TK Aisyiyah 22",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-12",nama:"TK Al Biruni Griya Carak",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-13",nama:"TK Al Fath Kawali",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-14",nama:"TK Al-hambra",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-15",nama:"TK Al-ihsan Islamic School",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-ARC-16",nama:"TK Nusa Indah",kec:"Arcamanik",status:"Swasta",jenjang:"TK"},
+ {id:"TK-MND-01",nama:"TK Abatatsa Daarul Ulum",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
+ {id:"TK-MND-02",nama:"TK Al-hadi",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
+ {id:"TK-MND-03",nama:"TK Al-ikhlas",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
+ {id:"TK-MND-04",nama:"TK Baitul Maqdis",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
+ {id:"TK-MND-05",nama:"TK Deviana Giri Mande",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
+ {id:"SD-ARC-01",nama:"SDN 141 Lokajaya",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-02",nama:"SDN 180 Prakarsa Nugraha",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-03",nama:"SDN 181 Sukamiskin",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-04",nama:"SDN 244 Guruminda",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-05",nama:"SDN 198 Mekarjaya",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-06",nama:"SDN 226 Arcamanik Endah",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-07",nama:"SDN 004 Cisaranten Kulon",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-08",nama:"SDN 057 Binaharapan",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-09",nama:"SDN 101 Sukakarya",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-ARC-10",nama:"SDN 140 Arcamanik",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-01",nama:"SDN 068 Sindanglaya",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-02",nama:"SDN 175 Tanjakan",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-03",nama:"SDN 046 Sindanglaya",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-04",nama:"SDN 231 Sukaasih",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-05",nama:"SDN 009 Cikadut",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-06",nama:"SDN 055 Jatihandap",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-07",nama:"SDN 084 Cikadut",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-08",nama:"SDN 165 Jatihandap",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-09",nama:"SDN 174 Pasir Impun",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SD-MND-10",nama:"SDN 243 Cicabe",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
+ {id:"SMP-MND-01",nama:"SMPN 59",kec:"Mandalajati",status:"Negeri",jenjang:"SMP"},
+ {id:"SMP-MND-02",nama:"SMPN 53",kec:"Mandalajati",status:"Negeri",jenjang:"SMP"},
+ {id:"SMP-ARC-01",nama:"SMPN 17",kec:"Arcamanik",status:"Negeri",jenjang:"SMP"},
+ {id:"SD-ARC-11",nama:"SD Muhammadiyah 7",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-12",nama:"SD El Fitra",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-13",nama:"SD Bintang Madani",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-14",nama:"SD Cerdas Muthahhari",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-15",nama:"SD Islam Cendekia Muda",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-16",nama:"SD Islam Nurul Amanah",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-17",nama:"SD Al-ihsan Islamic School",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-18",nama:"SD Islam Terpadu Amanah Ummah",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-19",nama:"SD Islam Terpadu Luqmanul Hakim",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-20",nama:"SD Mutiara Bunda",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-21",nama:"SD Plus Al Ghifari",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-22",nama:"SD Rabbani",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-ARC-23",nama:"SD Rancakusumba",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
+ {id:"SD-MND-11",nama:"SD Abu Azis",kec:"Mandalajati",status:"Swasta",jenjang:"SD"},
+ {id:"SD-MND-12",nama:"SD Al-irhaam Global Islamic School",kec:"Mandalajati",status:"Swasta",jenjang:"SD"},
+ {id:"SD-MND-13",nama:"SD Al-quran",kec:"Mandalajati",status:"Swasta",jenjang:"SD"},
+ {id:"SD-MND-14",nama:"SD Tunas Unggul",kec:"Mandalajati",status:"Swasta",jenjang:"SD"},
+ {id:"SMP-ARC-02",nama:"SMP PGRI 8",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-03",nama:"SMP Mutiara Bunda",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-04",nama:"SMP Plus Al Ghifari",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-05",nama:"SMP Surya Kencana Bhakti",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-06",nama:"SMP Tahfizhul Quran Amanah Ummah",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-07",nama:"SMP Bahtera",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-08",nama:"SMP Binaharapan",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-09",nama:"SMP Bintang Madani",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-10",nama:"SMP Islam Terpadu Luqmanul Hakim",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-11",nama:"SMP Langlangbuana 2",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-ARC-12",nama:"SMP Muhammadiyah 9",kec:"Arcamanik",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-MND-03",nama:"SMP Al Hadi Bandung",kec:"Mandalajati",status:"Swasta",jenjang:"SMP"},
+ {id:"SMP-MND-04",nama:"SMP Tunas Unggul",kec:"Mandalajati",status:"Swasta",jenjang:"SMP"}
 ];
-// Lima sekolah yang tercatat tidak terkunjungi Sep–Des 2026 (sumber: tab Realita Jadwal IAF)
-const TIDAK_TERKUNJUNGI=["N01","N02","N03","N04","N05"];
+// Sekolah negeri yang tidak tercatat dikunjungi pada Sep–Des 2026 (sumber: tab Jihantu di Time Schedule GPK ULD 2026)
+const TIDAK_TERKUNJUNGI=["SD-ARC-04", "SD-ARC-06", "SD-ARC-07", "SD-MND-01", "SD-MND-08"];
+// Kunjungan Sep–Des 2026 per sekolah negeri: status tertinggi di bulan itu (hadir < iaf < sampai). Sumber: tab Jihantu.
+const JADWAL_LALU={
+ "SD-ARC-03|2026-09":"iaf",
+ "SD-ARC-09|2026-09":"iaf",
+ "SD-ARC-10|2026-09":"iaf",
+ "SD-MND-05|2026-09":"iaf",
+ "SD-MND-09|2026-09":"sampai",
+ "SD-MND-10|2026-09":"iaf",
+ "SMP-ARC-01|2026-09":"iaf",
+ "SMP-MND-01|2026-09":"iaf",
+ "SMP-MND-02|2026-09":"sampai",
+ "SD-ARC-01|2026-10":"iaf",
+ "SD-ARC-02|2026-10":"iaf",
+ "SD-ARC-05|2026-10":"iaf",
+ "SD-ARC-08|2026-10":"sampai",
+ "SD-ARC-09|2026-10":"sampai",
+ "SD-ARC-10|2026-10":"iaf",
+ "SD-MND-02|2026-10":"iaf",
+ "SD-MND-04|2026-10":"sampai",
+ "SD-MND-05|2026-10":"iaf",
+ "SD-MND-06|2026-10":"iaf",
+ "SD-MND-09|2026-10":"iaf",
+ "SD-MND-10|2026-10":"iaf",
+ "SD-ARC-05|2026-11":"sampai",
+ "SD-MND-05|2026-11":"sampai",
+ "SD-MND-09|2026-11":"sampai",
+ "SD-MND-10|2026-11":"sampai",
+ "SMP-ARC-01|2026-11":"sampai",
+ "SMP-MND-01|2026-11":"sampai",
+ "SD-ARC-08|2026-12":"sampai",
+ "SD-ARC-09|2026-12":"sampai",
+ "SD-MND-02|2026-12":"sampai",
+ "SD-MND-03|2026-12":"sampai",
+ "SD-MND-04|2026-12":"iaf",
+ "SD-MND-06|2026-12":"sampai",
+ "SD-MND-07|2026-12":"iaf",
+ "SD-MND-09|2026-12":"sampai",
+ "SMP-ARC-01|2026-12":"iaf",
+ "SMP-MND-01|2026-12":"iaf"
+};
 
 const BULAN_LALU=[["2026-09","Sep"],["2026-10","Okt"],["2026-11","Nov"],["2026-12","Des"]];
 const BULAN_RENCANA=[["2027-02","Feb"],["2027-03","Mar"],["2027-04","Apr"],["2027-05","Mei"]];
@@ -206,12 +309,12 @@ const STAT_LBL={iaf:"IAF",kirim:"Kirim",sampai:"Sampai",tidak:"Tidak",ada:"Ada",
 const STAT_OPT=["","iaf","sampai","kirim","ada","tidak","plan"];
 
 /* ================= STATE ================= */
-const KEY="petaTugasGPK.v1";
+const KEY="petaTugasGPK.v2";
 let S=load();
 function load(){
   try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.sekolah)return r}catch(e){}
   const st={sekolah:SEKOLAH_AWAL.map(s=>({...s,dd:"",iaf:"",ppi:"",rpp:""})),jadwal:{},fase:{}};
-  TIDAK_TERKUNJUNGI.forEach(id=>BULAN_LALU.forEach(([b])=>{}));
+  Object.assign(st.jadwal,JADWAL_LALU);
   SEKOLAH_AWAL.forEach(s=>{
     BULAN_LALU.forEach(([b])=>{ if(TIDAK_TERKUNJUNGI.includes(s.id)) st.jadwal[s.id+"|"+b]="tidak" });
   });
