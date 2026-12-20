@@ -71,6 +71,15 @@ dialog::backdrop{background:rgba(3,10,40,.5)}
 .dbody{padding:16px 18px 22px}
 .dhead button{background:transparent;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
 .note{background:#fff8e6;border:1px solid #f0d99b;border-radius:10px;padding:10px 12px;font-size:.82rem;margin:10px 0}
+.litgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.lit{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.lit .cover{aspect-ratio:4/3;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lit .cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+.lit .cover svg{width:48px;height:48px}
+.lit .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.lit b{font-size:.86rem;color:var(--navy);line-height:1.3}
+.lit span{font-size:.74rem;color:var(--muted)}
+.lit a.btn{margin-top:auto;text-align:center;padding:6px 10px;font-size:.78rem}
 .linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 ul.plain{margin:6px 0;padding-left:18px;font-size:.88rem}
@@ -122,6 +131,13 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
 <section id="tab-pendampingan" hidden>
   <h2>Pendampingan Guru</h2>
   <p class="sub">Monitoring adaptasi kurikulum lewat Komunitas Belajar (Kombel) tiap sekolah: <b>Pre-learning → Collaborative learning → Post-learning</b>.</p>
+  <div class="alur" id="fasePg">
+   <div class="ast b1"><span class="badge">1</span><svg class="ill" viewBox="0 0 150 110" role="img" aria-label="Ilustrasi guru membaca materi sebelum Kombel"><rect x="4" y="6" width="142" height="98" rx="18" fill="#F0F2F8"/><rect x="22" y="70" width="106" height="8" rx="3" fill="#86A6E0"/><rect x="30" y="78" width="6" height="22" fill="#86A6E0"/><rect x="114" y="78" width="6" height="22" fill="#86A6E0"/><circle cx="52" cy="42" r="13" fill="#F6C9A0"/><path d="M39 40q1-16 13-16t13 16q-7-6-13-6t-13 6z" fill="#3b2a20"/><circle cx="47.5" cy="43" r="1.6" fill="#222"/><circle cx="56.5" cy="43" r="1.6" fill="#222"/><path d="M48 48q4 3 8 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M30 70q2-18 22-18t22 18z" fill="#033397"/><g><path d="M82 52h24v18H82z" fill="#fff" stroke="#033397" stroke-width="3" stroke-linejoin="round"/><path d="M106 52h24v18h-24z" fill="#fff" stroke="#033397" stroke-width="3" stroke-linejoin="round"/><path d="M88 58h12M88 64h12M112 58h12M112 64h12" stroke="#86A6E0" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#f2b705"><path d="M118 26l2 4.2 4.6.6-3.4 3.1.9 4.5-4.1-2.2-4.1 2.2.9-4.5-3.4-3.1 4.6-.6z"/></g></svg><h4>Pre-learning</h4><p>Guru mengerjakan materi sebelum Kombel.</p></div>
+   <div class="aar" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="ast b2"><span class="badge">2</span><svg class="ill" viewBox="0 0 150 110" role="img" aria-label="Ilustrasi guru berdiskusi bersama saat Kombel"><rect x="4" y="6" width="142" height="98" rx="18" fill="#F0F2F8"/><ellipse cx="75" cy="86" rx="46" ry="12" fill="#86A6E0"/><ellipse cx="75" cy="82" rx="46" ry="12" fill="#fff" stroke="#033397" stroke-width="3"/><circle cx="33" cy="48" r="13" fill="#F6C9A0"/><path d="M20 46q1-16 13-16t13 16q-7-6-13-6t-13 6z" fill="#222"/><circle cx="28.5" cy="49" r="1.6" fill="#222"/><circle cx="37.5" cy="49" r="1.6" fill="#222"/><path d="M29 54q4 3 8 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M16 76q2-16 17-16t17 16z" fill="#033397"/><circle cx="75" cy="40" r="13" fill="#F6C9A0"/><path d="M62 38q1-16 13-16t13 16q-7-6-13-6t-13 6z" fill="#7a4b2a"/><circle cx="70.5" cy="41" r="1.6" fill="#222"/><circle cx="79.5" cy="41" r="1.6" fill="#222"/><path d="M71 46q4 3 8 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M58 70q2-18 17-18t17 18z" fill="#4a6fc4"/><circle cx="117" cy="48" r="13" fill="#F6C9A0"/><path d="M104 46q1-16 13-16t13 16q-7-6-13-6t-13 6z" fill="#3b2a20"/><circle cx="112.5" cy="49" r="1.6" fill="#222"/><circle cx="121.5" cy="49" r="1.6" fill="#222"/><path d="M113 54q4 3 8 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M100 76q2-16 17-16t17 16z" fill="#033397"/><g><rect x="46" y="14" width="30" height="18" rx="8" fill="#fff" stroke="#033397" stroke-width="2.5"/><path d="M58 32l-3 6 8-6z" fill="#fff" stroke="#033397" stroke-width="2.5" stroke-linejoin="round"/><path d="M53 21h16M53 26h10" stroke="#86A6E0" stroke-width="2.5" stroke-linecap="round"/></g></svg><h4>Collaborative learning</h4><p>Berlatih dan berdiskusi bersama saat Kombel.</p></div>
+   <div class="aar" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="ast b3"><span class="badge">3</span><svg class="ill" viewBox="0 0 150 110" role="img" aria-label="Ilustrasi hasil kerja dan tindak lanjut setelah Kombel"><rect x="4" y="6" width="142" height="98" rx="18" fill="#F0F2F8"/><rect x="30" y="16" width="58" height="76" rx="8" fill="#fff" stroke="#033397" stroke-width="4"/><rect x="48" y="10" width="22" height="11" rx="5" fill="#033397"/><path d="M42 42h34M42 56h34M42 70h22" stroke="#86A6E0" stroke-width="5" stroke-linecap="round"/><circle cx="92" cy="74" r="17" fill="#1b7f4b"/><path d="M83 74l7 7 12-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(104 22)"><path d="M0 14L34 0 20 34 14 20z" fill="#033397"/><path d="M14 20L34 0" stroke="#86A6E0" stroke-width="3"/></g></svg><h4>Post-learning</h4><p>Produk Kombel dan tindak lanjut di sekolah.</p></div>
+  </div>
   <div class="tools">
     <select id="pgKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
     <select id="pgStatus"><option value="">Negeri &amp; swasta</option><option>Negeri</option><option>Swasta</option></select>
@@ -146,22 +162,14 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
 
   <h3>Preview checklist deteksi dini</h3>
   <div class="linkgrid" id="checklists"></div>
-  <div class="note">Dua versi: <b>Google Drive</b> = diunduh dan dikerjakan manual; <b>Google Form</b> = dikerjakan digital, hasil masuk real-time. Tautan Drive diisi pada konstanta <code>CHECKLISTS</code> di berkas ini (belum tersedia).</div>
+  <div class="note">Dua versi: <b>Google Drive</b> = diunduh dan dikerjakan manual; <b>Google Form</b> = dikerjakan digital, hasil masuk real-time. </div>
 
   <h3>Materi pre-learning untuk guru</h3>
   <div class="months" id="prelearning"></div>
 
   <h3>Sumber literasi ULD</h3>
-  <div class="card"><ul class="plain">
-    <li>Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak bagi Peserta Didik Penyandang Disabilitas</li>
-    <li>Permendikdasmen Nomor 29 Tahun 2026 (salinan JDIH)</li>
-    <li>Panduan Penyelenggaraan Pendidikan Inklusif (Edisi Revisi 2026)</li>
-    <li>Panduan ULD dan Peran ULD</li>
-    <li>Konsep Pendidikan Inklusif (Modul 1) · Keberagaman Peserta Didik (Modul 3) · Akomodasi Kurikulum (Modul 5)</li>
-    <li>Bimtek SP3I: Transformasi (pseudo-inclusion), Peran &amp; Fungsi SP3I, Akomodasi Kurikulum</li>
-    <li>Instrumen IAF ULD: Membaca Permulaan &amp; Pemahaman (SD/SMP), Menulis Permulaan &amp; Pemahaman (SD/SMP), Berhitung SD, Kognitif Dasar</li>
-  </ul>
-  <p class="sub">Daftar judul sesuai berkas pada project. Tautan unduh dapat ditambahkan pada konstanta <code>LITERASI</code>.</p></div>
+  <div class="litgrid" id="literasi"></div>
+  <p class="sub">Pratinjau cover diambil dari Google Drive. Bila cover tidak tampil, buka tautan Drive-nya.</p>
 </section>
 </main>
 
@@ -178,7 +186,20 @@ const CHECKLISTS=[
  {id:"sd",judul:"Checklist Deteksi Dini – Fase SD",form:"https://bit.ly/ScreeningFaseSD_ULD",drive:"https://drive.google.com/file/d/16Yi2u07TTg_w-rQmbmG01M57X5NgCD_R/view?usp=sharing"},
  {id:"d",judul:"Checklist Deteksi Dini – Fase D (SMP)",form:"https://bit.ly/ScreeningFaseD_ULD",drive:"https://drive.google.com/file/d/1oUQ9aSwQrDP-RezCWBDeV_LMliBmm1QP/view?usp=sharing"}
 ];
-const LITERASI=[]; // {judul,url}
+const LITERASI=[ // {judul,ket,id (berkas/folder Drive), cover (id berkas untuk pratinjau, opsional)}
+ {judul:'Permendikbudristek Nomor 48 Tahun 2023',ket:'Akomodasi yang Layak bagi Peserta Didik Penyandang Disabilitas',url:"https://drive.google.com/file/d/1NdBUrx4dDS8weKRaHBEWewE_Ih1_QEQ_/view?usp=sharing",cover:"1NdBUrx4dDS8weKRaHBEWewE_Ih1_QEQ_"},
+ {judul:'Permendikdasmen Nomor 29 Tahun 2026',ket:'Salinan JDIH',url:"",cover:""},
+ {judul:'Panduan Penyelenggaraan Pendidikan Inklusif',ket:'Edisi Revisi 2026',url:"https://drive.google.com/file/d/1n1e_-FvFfPwP4XDOVJ8G4lWQ8WL6Px58/view?usp=sharing",cover:"1n1e_-FvFfPwP4XDOVJ8G4lWQ8WL6Px58"},
+ {judul:'Panduan ULD',ket:'Unit Layanan Disabilitas',url:"https://drive.google.com/file/d/1_LsukGQNL7WHBM_M52A55CrCPn7lDhwf/view?usp=sharing",cover:"1_LsukGQNL7WHBM_M52A55CrCPn7lDhwf"},
+ {judul:'Peran ULD',ket:'Peran Unit Layanan Disabilitas',url:"https://drive.google.com/file/d/1Lxk-vqTQzuhI36NkdISDUT8OyVAhPzgK/view?usp=sharing",cover:"1Lxk-vqTQzuhI36NkdISDUT8OyVAhPzgK"},
+ {judul:'Konsep Pendidikan Inklusif',ket:'Modul 1',url:"https://drive.google.com/file/d/14ZjQ1TeR-uGfVJnpfxUjYGBTaH42VjTL/view?usp=sharing",cover:"14ZjQ1TeR-uGfVJnpfxUjYGBTaH42VjTL"},
+ {judul:'Keberagaman Peserta Didik',ket:'Modul 3',url:"https://drive.google.com/file/d/1-hmPENSMtqKF_4CbtOxwFnPD1W5SPrPZ/view?usp=sharing",cover:"1-hmPENSMtqKF_4CbtOxwFnPD1W5SPrPZ"},
+ {judul:'Akomodasi Kurikulum',ket:'Modul 5',url:"https://drive.google.com/file/d/1WOqwpCSWjjOf5qRil5w243ksFKdtkuuy/view?usp=sharing",cover:"1WOqwpCSWjjOf5qRil5w243ksFKdtkuuy"},
+ {judul:'Bimtek SP3I: Transformasi',ket:'Pseudo-inclusion, dari label ke sistem',url:"https://drive.google.com/file/d/1r0X-WkZNV9ZrFFJjiWbQpN3LutTTJtZu/view?usp=sharing",cover:"1r0X-WkZNV9ZrFFJjiWbQpN3LutTTJtZu"},
+ {judul:'Bimtek SP3I: Peran & Fungsi SP3I',ket:'Bahan paparan',url:"https://drive.google.com/file/d/1kgl7bT_wRlIm68WRuNAtM9E8KNfWmTjW/view?usp=sharing",cover:"1kgl7bT_wRlIm68WRuNAtM9E8KNfWmTjW"},
+ {judul:'Bimtek SP3I: Akomodasi Kurikulum',ket:'RPPM, PPI/PPIM, bentuk akomodasi',url:"https://drive.google.com/file/d/1G6Do6NlQc2lq-Zygcuu2DHTWHkbuGoOb/view?usp=sharing",cover:"1G6Do6NlQc2lq-Zygcuu2DHTWHkbuGoOb"},
+ {judul:'Instrumen IAF ULD',ket:'Membaca, menulis, berhitung, kognitif dasar (folder)',url:"https://drive.google.com/drive/folders/1hJpPKv8NJD8hnUJT2wce4Vp9lTcTuizE",cover:"1XTxhy5aOzhr0AP6q8pCl3KqNF3H6F5CS"}
+];
 
 // Daftar sekolah dari tab MASTER_SEKOLAH_FIX (Monitoring Akomodasi Kurikulum ULD 2026/2027): 23 SDN/SMPN + swasta & TK (pemetaan data saja).
 const SEKOLAH_AWAL=[
@@ -415,6 +436,9 @@ function renderInfo(){
     <a class="btn alt" ${c.drive?`href="${esc(c.drive)}" target="_blank" rel="noopener"`:`aria-disabled="true"`}>Google Drive · unduh &amp; isi manual</a>
     <a class="btn" href="${esc(c.form)}" target="_blank" rel="noopener">Google Form · isi digital</a></div>
    <div class="sub" style="margin:8px 0 0">${esc(c.form.replace("https://",""))}</div></div>`).join("");
+  $("#literasi").innerHTML=LITERASI.map((l,i)=>`<div class="lit"><div class="cover">${l.cover?`<img loading="lazy" referrerpolicy="no-referrer" alt="Cover ${esc(l.judul)}" src="https://drive.google.com/thumbnail?id=${esc(l.cover)}&sz=w400" data-i="${i}">`:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="#fff" stroke="#033397" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="#033397" stroke-width="3"/><path d="M18 24h14M18 30h14M18 36h9" stroke="#86A6E0" stroke-width="3" stroke-linecap="round"/></svg>`}</div>
+   <div class="body"><b>${esc(l.judul)}</b><span>${esc(l.ket)}</span>${l.url?`<a class="btn alt" href="${esc(l.url)}" target="_blank" rel="noopener">Buka di Google Drive</a>`:`<span>Tautan Drive belum tersedia</span>`}</div></div>`).join("");
+  $("#literasi").querySelectorAll("img").forEach(im=>im.onerror=()=>{im.parentNode.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="#fff" stroke="#033397" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="#033397" stroke-width="3"/><path d="M18 24h14M18 30h14M18 36h9" stroke="#86A6E0" stroke-width="3" stroke-linecap="round"/></svg>`});
   $("#prelearning").innerHTML=BULAN_RENCANA.map(([b,l])=>`<div class="card"><b>${l} 2027 · ${MODUL[b].nama}</b><ul class="plain">${MODUL[b].pre.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 }
 
