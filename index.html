@@ -84,7 +84,7 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
   <h2>Layanan PDBK</h2>
   <p class="sub">Alur: deteksi dini → IAF (identifikasi &amp; asesmen fungsional) menghasilkan profil murid → rencana program adaptasi kurikulum / PPI oleh GPK. Hanya angka per sekolah; tidak ada nama murid.</p>
   <div class="tiles" id="pdbkTiles"></div>
-  <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Angka per sekolah belum dimasukkan ke berkas ini: klik sekolah lalu isi di mode Edit. Sel kosong berarti <i>belum ada data</i>, bukan nol. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
+  <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Angka per sekolah untuk kolom IAF, PPI, dan RPP modifikasi dihitung dari tab MASTER_PDBK (jumlah baris per sekolah, per 20 Des 2026); angka 0 pada sekolah negeri berarti belum tercatat di MASTER_PDBK. Kolom deteksi dini per sekolah belum diisi. Sel kosong berarti <i>belum ada data</i>. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
   <div class="tools">
     <select id="pdbkKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
     <input type="search" id="pdbkQ" placeholder="Cari sekolah…">
@@ -186,29 +186,29 @@ const SEKOLAH_AWAL=[
  {id:"TK-MND-03",nama:"TK Al-ikhlas",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
  {id:"TK-MND-04",nama:"TK Baitul Maqdis",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
  {id:"TK-MND-05",nama:"TK Deviana Giri Mande",kec:"Mandalajati",status:"Swasta",jenjang:"TK"},
- {id:"SD-ARC-01",nama:"SDN 141 Lokajaya",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-02",nama:"SDN 180 Prakarsa Nugraha",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-03",nama:"SDN 181 Sukamiskin",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-04",nama:"SDN 244 Guruminda",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-05",nama:"SDN 198 Mekarjaya",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-06",nama:"SDN 226 Arcamanik Endah",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-07",nama:"SDN 004 Cisaranten Kulon",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-08",nama:"SDN 057 Binaharapan",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-09",nama:"SDN 101 Sukakarya",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-ARC-10",nama:"SDN 140 Arcamanik",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-01",nama:"SDN 068 Sindanglaya",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-02",nama:"SDN 175 Tanjakan",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-03",nama:"SDN 046 Sindanglaya",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-04",nama:"SDN 231 Sukaasih",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-05",nama:"SDN 009 Cikadut",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-06",nama:"SDN 055 Jatihandap",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-07",nama:"SDN 084 Cikadut",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-08",nama:"SDN 165 Jatihandap",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-09",nama:"SDN 174 Pasir Impun",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SD-MND-10",nama:"SDN 243 Cicabe",kec:"Mandalajati",status:"Negeri",jenjang:"SD"},
- {id:"SMP-MND-01",nama:"SMPN 59",kec:"Mandalajati",status:"Negeri",jenjang:"SMP"},
- {id:"SMP-MND-02",nama:"SMPN 53",kec:"Mandalajati",status:"Negeri",jenjang:"SMP"},
- {id:"SMP-ARC-01",nama:"SMPN 17",kec:"Arcamanik",status:"Negeri",jenjang:"SMP"},
+ {id:"SD-ARC-01",nama:"SDN 141 Lokajaya",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:3,ppi:3,rpp:0},
+ {id:"SD-ARC-02",nama:"SDN 180 Prakarsa Nugraha",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:3,ppi:3,rpp:0},
+ {id:"SD-ARC-03",nama:"SDN 181 Sukamiskin",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:4,ppi:4,rpp:0},
+ {id:"SD-ARC-04",nama:"SDN 244 Guruminda",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-ARC-05",nama:"SDN 198 Mekarjaya",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:1,ppi:1,rpp:0},
+ {id:"SD-ARC-06",nama:"SDN 226 Arcamanik Endah",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-ARC-07",nama:"SDN 004 Cisaranten Kulon",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-ARC-08",nama:"SDN 057 Binaharapan",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:1,ppi:1,rpp:0},
+ {id:"SD-ARC-09",nama:"SDN 101 Sukakarya",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:5,ppi:3,rpp:2},
+ {id:"SD-ARC-10",nama:"SDN 140 Arcamanik",kec:"Arcamanik",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-MND-01",nama:"SDN 068 Sindanglaya",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-MND-02",nama:"SDN 175 Tanjakan",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:5,ppi:3,rpp:2},
+ {id:"SD-MND-03",nama:"SDN 046 Sindanglaya",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-MND-04",nama:"SDN 231 Sukaasih",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:4,ppi:1,rpp:3},
+ {id:"SD-MND-05",nama:"SDN 009 Cikadut",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:5,ppi:4,rpp:1},
+ {id:"SD-MND-06",nama:"SDN 055 Jatihandap",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:5,ppi:4,rpp:1},
+ {id:"SD-MND-07",nama:"SDN 084 Cikadut",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-MND-08",nama:"SDN 165 Jatihandap",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:0,ppi:0,rpp:0},
+ {id:"SD-MND-09",nama:"SDN 174 Pasir Impun",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:9,ppi:9,rpp:0},
+ {id:"SD-MND-10",nama:"SDN 243 Cicabe",kec:"Mandalajati",status:"Negeri",jenjang:"SD",iaf:3,ppi:2,rpp:1},
+ {id:"SMP-MND-01",nama:"SMPN 59",kec:"Mandalajati",status:"Negeri",jenjang:"SMP",iaf:0,ppi:0,rpp:0},
+ {id:"SMP-MND-02",nama:"SMPN 53",kec:"Mandalajati",status:"Negeri",jenjang:"SMP",iaf:5,ppi:5,rpp:0},
+ {id:"SMP-ARC-01",nama:"SMPN 17",kec:"Arcamanik",status:"Negeri",jenjang:"SMP",iaf:9,ppi:8,rpp:1},
  {id:"SD-ARC-11",nama:"SD Muhammadiyah 7",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
  {id:"SD-ARC-12",nama:"SD El Fitra",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
  {id:"SD-ARC-13",nama:"SD Bintang Madani",kec:"Arcamanik",status:"Swasta",jenjang:"SD"},
@@ -309,11 +309,11 @@ const STAT_LBL={iaf:"IAF",kirim:"Kirim",sampai:"Sampai",tidak:"Tidak",ada:"Ada",
 const STAT_OPT=["","iaf","sampai","kirim","ada","tidak","plan"];
 
 /* ================= STATE ================= */
-const KEY="petaTugasGPK.v2";
+const KEY="petaTugasGPK.v3";
 let S=load();
 function load(){
   try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.sekolah)return r}catch(e){}
-  const st={sekolah:SEKOLAH_AWAL.map(s=>({...s,dd:"",iaf:"",ppi:"",rpp:""})),jadwal:{},fase:{}};
+  const st={sekolah:SEKOLAH_AWAL.map(s=>({dd:"",iaf:"",ppi:"",rpp:"",...s})),jadwal:{},fase:{}};
   Object.assign(st.jadwal,JADWAL_LALU);
   SEKOLAH_AWAL.forEach(s=>{
     BULAN_LALU.forEach(([b])=>{ if(TIDAK_TERKUNJUNGI.includes(s.id)) st.jadwal[s.id+"|"+b]="tidak" });
