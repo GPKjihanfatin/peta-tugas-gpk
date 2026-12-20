@@ -84,11 +84,10 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
   <h2>Layanan PDBK</h2>
   <p class="sub">Alur: deteksi dini → IAF (identifikasi &amp; asesmen fungsional) menghasilkan profil murid → rencana program adaptasi kurikulum / PPI oleh GPK. Hanya angka per sekolah; tidak ada nama murid.</p>
   <div class="tiles" id="pdbkTiles"></div>
-  <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Angka per sekolah untuk kolom IAF, PPI, dan RPP modifikasi dihitung dari tab MASTER_PDBK (jumlah baris per sekolah, per 20 Des 2026); angka 0 pada sekolah negeri berarti belum tercatat di MASTER_PDBK. Kolom deteksi dini = jumlah entri di berkas Hasil Deteksi Dini ULD per 20 Des 2026 (hitungan otomatis dari nama sekolah yang diketik bebas, jadi bisa meleset sedikit). Sekolah yang tidak muncul di berkas itu dibiarkan kosong, dan angka kecil (mis. SDN 046, 174, 243, SMPN 53, 59) kemungkinan belum lengkap karena hasilnya disimpan di berkas lain. Sel kosong berarti <i>belum ada data</i>. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
+  <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Halaman ini hanya untuk dilihat (tanpa fitur edit). Angka per sekolah untuk kolom IAF, PPI, dan RPP modifikasi dihitung dari tab MASTER_PDBK (jumlah baris per sekolah, per 20 Des 2026); angka 0 pada sekolah negeri berarti belum tercatat di MASTER_PDBK. Kolom deteksi dini = jumlah entri di berkas Hasil Deteksi Dini ULD per 20 Des 2026 (hitungan otomatis dari nama sekolah yang diketik bebas, jadi bisa meleset sedikit). Sekolah yang tidak muncul di berkas itu dibiarkan kosong, dan angka kecil (mis. SDN 046, 174, 243, SMPN 53, 59) kemungkinan belum lengkap karena hasilnya disimpan di berkas lain. Sel kosong berarti <i>belum ada data</i>. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
   <div class="tools">
     <select id="pdbkKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
     <input type="search" id="pdbkQ" placeholder="Cari sekolah…">
-    <label style="font-size:.85rem"><input type="checkbox" id="editMode"> Mode Edit (GPK)</label>
     <button class="btn alt" id="btnExport">Unduh CSV</button>
   </div>
   <div class="tablewrap"><table id="pdbkTable"></table></div>
@@ -108,7 +107,6 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
     <select id="pgKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
     <select id="pgStatus"><option value="">Negeri &amp; swasta</option><option>Negeri</option><option>Swasta</option></select>
     <input type="search" id="pgQ" placeholder="Cari sekolah…">
-    <label style="font-size:.85rem"><input type="checkbox" id="editMode2"> Mode Edit (GPK)</label>
   </div>
   <div class="legend">
     <span><span class="cell st-iaf">IAF</span> IAF</span>
@@ -119,7 +117,7 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
     <span><span class="cell st-plan">Rencana</span> Rencana kunjungan</span>
   </div>
   <div class="tablewrap"><table id="pgTable"></table></div>
-  <p class="sub" style="margin-top:8px">Sep–Des 2026 = kunjungan yang sudah berjalan. Feb–Mei 2027 = rencana, sengaja dikosongkan; klik sel (Mode Edit) untuk mengisi. Juni–Juli tidak dihitung sebagai masa pendampingan lapangan. Klik nama sekolah untuk melihat timeline Kombel.</p>
+  <p class="sub" style="margin-top:8px">Sep–Des 2026 = kunjungan yang sudah berjalan. Feb–Mei 2027 = rencana, sengaja dikosongkan. Juni–Juli tidak dihitung sebagai masa pendampingan lapangan. Klik nama sekolah untuk melihat timeline Kombel.</p>
 </section>
 
 <!-- ============ INFORMASI ============ -->
@@ -149,7 +147,7 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
 </main>
 
 <dialog id="dlg"><div class="dhead"><h3 id="dTitle"></h3><button aria-label="Tutup" id="dClose">×</button></div><div class="dbody" id="dBody"></div></dialog>
-<footer>Peta Tugas GPK · data disimpan di peramban (localStorage) · tanpa nama murid · bukan alat diagnosis</footer>
+<footer>Peta Tugas GPK · data diperbarui oleh GPK lewat repositori · tanpa nama murid · bukan alat diagnosis</footer>
 
 <script>
 /* ============================================================
@@ -309,10 +307,8 @@ const STAT_LBL={iaf:"IAF",kirim:"Kirim",sampai:"Sampai",tidak:"Tidak",ada:"Ada",
 const STAT_OPT=["","iaf","sampai","kirim","ada","tidak","plan"];
 
 /* ================= STATE ================= */
-const KEY="petaTugasGPK.v4";
 let S=load();
 function load(){
-  try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.sekolah)return r}catch(e){}
   const st={sekolah:SEKOLAH_AWAL.map(s=>({dd:"",iaf:"",ppi:"",rpp:"",...s})),jadwal:{},fase:{}};
   Object.assign(st.jadwal,JADWAL_LALU);
   SEKOLAH_AWAL.forEach(s=>{
@@ -320,19 +316,14 @@ function load(){
   });
   return st;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let EDIT=false;
 
 /* ================= TABS ================= */
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
   ["pdbk","pendampingan","info"].forEach(t=>$("#tab-"+t).hidden=(t!==b.dataset.tab));
 });
-function setEdit(v){EDIT=v;$("#editMode").checked=v;$("#editMode2").checked=v;renderAll()}
-$("#editMode").onchange=e=>setEdit(e.target.checked);
-$("#editMode2").onchange=e=>setEdit(e.target.checked);
 
 /* ================= LAYANAN PDBK ================= */
 const sum=k=>S.sekolah.reduce((a,s)=>a+(Number(s[k])||0),0);
@@ -347,13 +338,11 @@ function renderPdbk(){
   $("#pdbkTiles").innerHTML=T.map(t=>`<div class="card tile"><b>${t[1]}</b>${t[0]}<br><span>${t[2]}</span></div>`).join("");
   const q=$("#pdbkQ").value.toLowerCase(),k=$("#pdbkKec").value;
   const rows=S.sekolah.filter(s=>(!k||s.kec===k)&&s.nama.toLowerCase().includes(q));
-  const cell=(s,f)=>EDIT?`<input type="number" min="0" style="width:70px" data-id="${s.id}" data-f="${f}" value="${esc(s[f])}">`:(s[f]===""?'<span class="empty">–</span>':esc(s[f]));
+  const cell=(s,f)=>s[f]===""?'<span class="empty">–</span>':esc(s[f]);
   $("#pdbkTable").innerHTML=`<tr><th>Sekolah</th><th>Kec.</th><th>Status</th><th>Diskrining deteksi dini</th><th>Teridentifikasi &amp; diasesmen (profil murid)</th><th>Dok. PPI</th><th>Dok. RPP modifikasi</th></tr>`+
    rows.map(s=>`<tr><td>${esc(s.nama)}</td><td>${esc(s.kec)||'<span class="empty">perlu diisi</span>'}</td><td><span class="chip ${s.status==="Negeri"?"neg":"sw"}">${esc(s.status)}</span></td>
     <td class="num">${cell(s,"dd")}</td><td class="num">${cell(s,"iaf")}</td><td class="num">${cell(s,"ppi")}</td><td class="num">${cell(s,"rpp")}</td></tr>`).join("")
    +(rows.length?"":`<tr><td colspan=7 class="empty">Tidak ada sekolah.</td></tr>`);
-  $("#pdbkTable").querySelectorAll("input[data-id]").forEach(i=>i.onchange=()=>{
-    const s=S.sekolah.find(x=>x.id===i.dataset.id);s[i.dataset.f]=i.value;save()});
 }
 $("#pdbkQ").oninput=renderPdbk;$("#pdbkKec").onchange=renderPdbk;
 $("#btnExport").onclick=()=>{
@@ -365,7 +354,7 @@ $("#btnExport").onclick=()=>{
 /* ================= PENDAMPINGAN ================= */
 function chipFor(id,b,plan){
   const v=S.jadwal[id+"|"+b]||"";
-  if(!v)return plan?`<span class="cell st-plan">${EDIT?"+":"·"}</span>`:`<span class="cell empty">${EDIT?"+":"·"}</span>`;
+  if(!v)return plan?`<span class="cell st-plan">·</span>`:`<span class="cell empty">·</span>`;
   return `<span class="cell st-${v}">${STAT_LBL[v]}</span>`;
 }
 function renderPg(){
@@ -377,16 +366,8 @@ function renderPg(){
     bl.map(([b],i)=>`<td class="num" data-cell="${s.id}|${b}">${chipFor(s.id,b,i>=4)}</td>`).join("")+`</tr>`).join("");
   $("#pgTable").innerHTML=h+(rows.length?"":`<tr><td colspan=11 class="empty">Tidak ada sekolah.</td></tr>`);
   $("#pgTable").querySelectorAll("tr.sch").forEach(tr=>tr.onclick=e=>{
-    const td=e.target.closest("td[data-cell]");
-    if(EDIT&&td){e.stopPropagation();cycle(td.dataset.cell);return}
     openSchool(tr.dataset.id);
   });
-}
-function cycle(key){
-  const cur=S.jadwal[key]||"";const i=STAT_OPT.indexOf(cur);
-  const n=STAT_OPT[(i+1)%STAT_OPT.length];
-  if(n)S.jadwal[key]=n;else delete S.jadwal[key];
-  save();renderPg();
 }
 $("#pgQ").oninput=renderPg;$("#pgKec").onchange=renderPg;$("#pgStatus").onchange=renderPg;
 
@@ -397,20 +378,14 @@ function renderSchool(){
   $("#dTitle").textContent=s.nama+" · "+s.status+(s.kec?" · "+s.kec:"");
   const tl=BULAN_RENCANA.map(([b,l])=>`<button data-m="${b}" aria-pressed="${b===curMonth}">${l} 2027 · ${MODUL[b].nama}</button>`).join("");
   const body=FASE.map(([f,judul,ket])=>{
-    const key=s.id+"|"+curMonth+"|"+f;const done=S.fase[key]||"";
-    const isProduk=f!=="pre";
     return `<div class="phase"><h4>${judul}</h4><div class="sub" style="margin:0 0 6px;font-size:.75rem">${ket}</div>
-      <ul>${(f==="pre"?m.pre:f==="kombel"?m.kombel:m.produk).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="state"><label style="font-size:.8rem"><select data-k="${key}" ${EDIT?"":"disabled"}>
-        ${[["","Belum"],["jalan","Sedang berjalan"],["selesai","Selesai"]].map(([v,l])=>`<option value="${v}" ${v===done?"selected":""}>${l}</option>`).join("")}</select></label></div></div>`}).join("");
+      <ul>${(f==="pre"?m.pre:f==="kombel"?m.kombel:m.produk).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}).join("");
   const feb=chipFor(s.id,curMonth,true);
   $("#dBody").innerHTML=`<p class="sub">Timeline monitoring adaptasi kurikulum per bulan. Kunjungan bulan ini: ${feb}. Isi kolom ditandai sebagai <i>draf rancangan</i> dari 4 modul program.</p>
    <div class="timeline">${tl}</div><h3 style="margin-top:0">${m.nama}</h3><div class="phases">${body}</div>
    ${s.status==="Swasta"||s.jenjang==="TK"?'<div class="note">Sekolah swasta/TK didampingi GPK secara jarak jauh dan dipetakan datanya; tidak termasuk target kunjungan.</div>':""}
    <div class="note">Akomodasi kurikulum hanya untuk murid yang sudah punya hasil identifikasi dan asesmen fungsional.</div>`;
   $("#dBody").querySelectorAll(".timeline button").forEach(b=>b.onclick=()=>{curMonth=b.dataset.m;renderSchool()});
-  $("#dBody").querySelectorAll("select[data-k]").forEach(sel=>sel.onchange=()=>{
-    if(sel.value)S.fase[sel.dataset.k]=sel.value;else delete S.fase[sel.dataset.k];save()});
 }
 $("#dClose").onclick=()=>$("#dlg").close();
 
