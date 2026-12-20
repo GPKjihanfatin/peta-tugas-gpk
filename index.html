@@ -23,23 +23,17 @@ h3{color:var(--navy);margin:20px 0 8px;font-size:1rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
 .tile b{display:block;font-size:1.7rem;color:var(--navy)}
 .tile span{font-size:.8rem;color:var(--muted)}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;margin:12px 0 6px}
-.fstage{background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
-.fstage.s2{border-top-color:#4a6fc4}.fstage.s3{border-top-color:var(--blue)}
-.fhead{display:flex;align-items:center;gap:10px}
-.fnum{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.s2 .fnum{background:#4a6fc4}.s3 .fnum{background:var(--blue);color:var(--ink)}
-.fhead h4{margin:0;font-size:.95rem;color:var(--navy);line-height:1.25}
-.fbig{font-size:1.6rem;font-weight:700;color:var(--navy);line-height:1}
-.fbig small{display:block;font-size:.72rem;font-weight:400;color:var(--muted);margin-top:4px}
-.fsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
-.fsteps li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.76rem;color:var(--navy);font-weight:600}
-.fsteps li.next{background:#fff;border-style:dashed;color:var(--muted);font-weight:400}
-.fsteps li+li::before{content:"›";margin-right:6px;color:var(--blue);font-weight:700}
-.farrow{display:flex;align-items:center;justify-content:center}
-.farrow svg{width:34px;height:34px}
-.fwho{font-size:.76rem;color:var(--muted);margin:0}
-@media(max-width:820px){.flow{grid-template-columns:1fr}.farrow{transform:rotate(90deg);height:30px}}
+.alur{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;margin:8px 0 12px}
+.ast{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;text-align:center}
+.ast{position:relative}.ast svg.ill{display:block;width:100%;max-width:210px;height:auto;margin:0 auto}
+.ast h4{margin:4px 0 2px;color:var(--navy);font-size:.92rem;line-height:1.25}
+.ast p{margin:0;font-size:.76rem;color:var(--muted)}
+.ast .badge{position:absolute;top:10px;left:10px;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.8rem}
+.ast.b2 .badge{background:#4a6fc4}.ast.b3 .badge{background:var(--blue);color:var(--ink)}
+.aar{display:flex;align-items:center}.aar svg{width:30px;height:30px}
+.alur-next{font-size:.76rem;color:var(--muted);margin:-4px 0 10px}
+.alur-next b{color:var(--navy)}
+@media(max-width:820px){.alur{grid-template-columns:1fr}.aar{transform:rotate(90deg);justify-content:center;height:28px}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 select,input[type=search],input[type=number],input[type=text],textarea{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 button.btn,a.btn{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:9px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
@@ -99,26 +93,16 @@ label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
 <!-- ============ LAYANAN PDBK ============ -->
 <section id="tab-pdbk">
   <h2>Layanan PDBK</h2>
-  <p class="sub">Alur: deteksi dini → IAF (identifikasi &amp; asesmen fungsional) menghasilkan profil murid → rencana program adaptasi kurikulum / PPI oleh GPK. Hanya angka per sekolah; tidak ada nama murid.</p>
-  <div class="tiles" id="pdbkTiles"></div>
-  <h3>Alur layanan PDBK</h3>
-  <p class="sub" style="margin-bottom:0">Tiga tahap yang dipantau di halaman ini. Angka di tiap kartu sama dengan ringkasan di atas.</p>
-  <div class="flow" id="pdbkFlow">
-   <div class="fstage s1"><div class="fhead"><span class="fnum">1</span><h4>Terdeteksi dini</h4></div>
-    <div class="fbig" id="flow1">–<small>murid diskrining checklist deteksi dini</small></div>
-    <ul class="fsteps"><li>Deteksi dini</li></ul>
-    <p class="fwho">Checklist Pondasi / SD / Fase D. Hasilnya bukan diagnosis, hanya dasar langkah berikutnya.</p></div>
-    <div class="farrow" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-   <div class="fstage s2"><div class="fhead"><span class="fnum">2</span><h4>Teridentifikasi &amp; diasesmen</h4></div>
-    <div class="fbig" id="flow2">–<small>murid berprofil (hasil IAF)</small></div>
-    <ul class="fsteps"><li>Identifikasi</li><li>Asesmen fungsional</li><li>Profil murid</li></ul>
-    <p class="fwho">Profil murid adalah laporan hasil identifikasi dan asesmen fungsional.</p></div>
-    <div class="farrow" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-   <div class="fstage s3"><div class="fhead"><span class="fnum">3</span><h4>Akomodasi kurikulum / PPI</h4></div>
-    <div class="fbig" id="flow3">–<small>dokumen program murid berprofil</small></div>
-    <ul class="fsteps"><li>Akomodasi / PPI</li><li class="next">Pelaksanaan</li><li class="next">Penilaian</li><li class="next">Rapor</li></ul>
-    <p class="fwho">Akomodasi hanya untuk murid yang sudah berprofil. Pelaksanaan sampai pelaporan e-Rapor dipantau di semester 2 (Feb–Mei 2027).</p></div>
+  <p class="sub" style="margin-bottom:6px">Alur layanan untuk PDBK. Halaman ini hanya memuat angka per sekolah; tidak ada nama murid.</p>
+  <div class="alur" id="pdbkAlur">
+   <div class="ast b1"><span class="badge">1</span><svg class="ill" viewBox="0 0 150 110" role="img" aria-label="Ilustrasi guru mengamati murid dengan kaca pembesar"><rect x="4" y="6" width="142" height="98" rx="18" fill="#F0F2F8"/><path d="M20 98q4-26 30-26t30 26z" fill="#033397"/><circle cx="50" cy="48" r="17" fill="#F6C9A0"/><path d="M33 45q2-17 17-17t17 17q-9-8-17-8t-17 8z" fill="#3b2a20"/><circle cx="44" cy="49" r="2" fill="#222"/><circle cx="56" cy="49" r="2" fill="#222"/><path d="M45 56q5 4 10 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="39" cy="54" r="3" fill="#f4a09a" opacity=".7"/><circle cx="61" cy="54" r="3" fill="#f4a09a" opacity=".7"/><g><circle cx="108" cy="46" r="20" fill="#fff" fill-opacity=".7" stroke="#033397" stroke-width="5"/><path d="M123 61l17 17" stroke="#033397" stroke-width="7" stroke-linecap="round"/><path d="M98 40q4-8 12-8" stroke="#86A6E0" stroke-width="3" fill="none" stroke-linecap="round"/></g><g fill="#f2b705"><path d="M126 18l2.4 5 5.4.7-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.7z"/></g></svg><h4>Deteksi dini</h4><p>Guru mengisi checklist untuk murid yang dikhawatirkan. Bukan diagnosis.</p></div>
+   <div class="aar" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="ast b2"><span class="badge">2</span><svg class="ill" viewBox="0 0 150 110" role="img" aria-label="Ilustrasi papan catatan dengan centang dan profil murid"><rect x="4" y="6" width="142" height="98" rx="18" fill="#F0F2F8"/><rect x="34" y="16" width="64" height="82" rx="8" fill="#fff" stroke="#033397" stroke-width="4"/><rect x="54" y="10" width="24" height="12" rx="5" fill="#033397"/><g stroke="#86A6E0" stroke-width="5" stroke-linecap="round"><path d="M48 44h34M48 60h34M48 76h22"/></g><g fill="none" stroke="#1b7f4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M41 44l2 2 4-4M41 60l2 2 4-4"/></g><circle cx="116" cy="40" r="15" fill="#F6C9A0"/><path d="M101 38q2-15 15-15t15 15q-8-7-15-7t-15 7z" fill="#3b2a20"/><circle cx="111" cy="42" r="1.8" fill="#222"/><circle cx="121" cy="42" r="1.8" fill="#222"/><path d="M111 48q5 3.5 10 0" stroke="#222" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M98 98q2-24 18-24t18 24z" fill="#4a6fc4"/></svg><h4>Identifikasi &amp; asesmen (IAF)</h4><p>Hasilnya menjadi profil murid.</p></div>
+   <div class="aar" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F0F2F8" stroke="#86A6E0"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#033397" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="ast b3"><span class="badge">3</span><svg class="ill" viewBox="0 0 150 110" role="img" aria-label="Ilustrasi buku, pensil, dan potongan puzzle untuk adaptasi kurikulum"><rect x="4" y="6" width="142" height="98" rx="18" fill="#F0F2F8"/><path d="M26 30q24-8 40 4v58q-16-12-40-4z" fill="#fff" stroke="#033397" stroke-width="4" stroke-linejoin="round"/><path d="M106 30q-24-8-40 4v58q16-12 40-4z" fill="#fff" stroke="#033397" stroke-width="4" stroke-linejoin="round"/><g stroke="#86A6E0" stroke-width="4" stroke-linecap="round"><path d="M34 46q10-3 22 2M34 60q10-3 22 2M76 48q12-5 22-2M76 62q12-5 22-2"/></g><g transform="rotate(35 112 70)"><rect x="106" y="40" width="12" height="46" rx="2" fill="#f2b705"/><path d="M106 86h12l-6 12z" fill="#F6C9A0"/><path d="M109.5 93.5h5l-2.5 5z" fill="#3b2a20"/><rect x="106" y="40" width="12" height="8" fill="#e58a8a"/></g><g fill="#033397"><rect x="16" y="18" width="26" height="26" rx="4"/><circle cx="29" cy="17" r="6"/><circle cx="43" cy="31" r="6"/></g></svg><h4>Akomodasi kurikulum / PPI</h4><p>Disusun GPK dan guru untuk murid yang sudah berprofil.</p></div>
   </div>
+  <p class="alur-next"><b>Berikutnya (semester 2):</b> pelaksanaan › penilaian › pelaporan e-Rapor.</p>
+  <div class="tiles" id="pdbkTiles"></div>
   <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Halaman ini hanya untuk dilihat (tanpa fitur edit). Angka per sekolah untuk kolom IAF, PPI, dan RPP modifikasi dihitung dari tab MASTER_PDBK (jumlah baris per sekolah, per 20 Des 2026); angka 0 pada sekolah negeri berarti belum tercatat di MASTER_PDBK. Kolom deteksi dini = jumlah entri di berkas Hasil Deteksi Dini ULD per 20 Des 2026 (hitungan otomatis dari nama sekolah yang diketik bebas, jadi bisa meleset sedikit). Sekolah yang tidak muncul di berkas itu dibiarkan kosong, dan angka kecil (mis. SDN 046, 174, 243, SMPN 53, 59) kemungkinan belum lengkap karena hasilnya disimpan di berkas lain. Sel kosong berarti <i>belum ada data</i>. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
   <div class="tools">
     <select id="pdbkKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
@@ -371,7 +355,6 @@ function renderPdbk(){
    ["Dokumen program murid berprofil","51 PPI · 11 RPP modifikasi","bukan tanda layanan sudah berjalan"]
   ];
   $("#pdbkTiles").innerHTML=T.map(t=>`<div class="card tile"><b>${t[1]}</b>${t[0]}<br><span>${t[2]}</span></div>`).join("");
-  $("#flow1").firstChild.textContent=T[1][1];$("#flow2").firstChild.textContent=T[2][1];$("#flow3").firstChild.textContent=T[3][1];
   const q=$("#pdbkQ").value.toLowerCase(),k=$("#pdbkKec").value;
   const rows=S.sekolah.filter(s=>(!k||s.kec===k)&&s.nama.toLowerCase().includes(q));
   const cell=(s,f)=>s[f]===""?'<span class="empty">–</span>':esc(s[f]);
