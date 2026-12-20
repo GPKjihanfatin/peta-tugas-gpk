@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Tugas GPK – Arcamanik & Mandalajati</title>
+<style>
+:root{--navy:#033397;--blue:#86A6E0;--bg:#F0F2F8;--ink:#030303;--card:#fff;--line:#d9deec;--ok:#1b7f4b;--warn:#b36b00;--bad:#b3261e;--muted:#5b6478}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 20px 0}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:2px 0 12px;color:#cfdaf5;font-size:.85rem}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#cfdaf5;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-radius:10px 10px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+section[hidden]{display:none}
+h2{color:var(--navy);margin:0 0 4px;font-size:1.15rem}
+h3{color:var(--navy);margin:20px 0 8px;font-size:1rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tile b{display:block;font-size:1.7rem;color:var(--navy)}
+.tile span{font-size:.8rem;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+select,input[type=search],input[type=number],input[type=text],textarea{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button.btn,a.btn{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:9px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.btn.alt,a.btn.alt{background:#fff;color:var(--navy)}
+a.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#e7ecf8;color:var(--navy);position:sticky;top:0}
+td.num{text-align:center}
+tr.sch{cursor:pointer}
+tr.sch:hover{background:#f5f7fd}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:600;background:#e7ecf8;color:var(--navy)}
+.chip.neg{background:#e3f1e9;color:var(--ok)}.chip.sw{background:#fff1d9;color:var(--warn)}
+.cell{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-size:.72rem;font-weight:700;text-align:center}
+.st-iaf{background:#cfeedd;color:#14633b}.st-kirim{background:#2b4fa8;color:#fff}.st-sampai{background:#bcd1f5;color:#1d3d85}.st-tidak{background:#f8d3de;color:#9a1c3f}.st-ada{background:#e9ecf5;color:var(--muted)}
+.st-plan{background:#fff;border:1px dashed var(--blue);color:var(--blue)}
+.st-hadir{background:#fde9b8;color:#7a4a00}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;margin:8px 0}
+.empty{color:var(--muted);font-style:italic}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.phase{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbff}
+.phase h4{margin:0 0 6px;font-size:.85rem;color:var(--navy)}
+.phase ul{margin:0;padding-left:18px;font-size:.82rem}
+.phase .state{margin-top:8px}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.timeline{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.timeline button{font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
+.timeline button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:760px){.phases{grid-template-columns:1fr}}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(1000px,96vw);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(3,10,40,.5)}
+.dhead{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--navy);color:#fff;position:sticky;top:0}
+.dhead h3{color:#fff;margin:0}
+.dbody{padding:16px 18px 22px}
+.dhead button{background:transparent;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+.note{background:#fff8e6;border:1px solid #f0d99b;border-radius:10px;padding:10px 12px;font-size:.82rem;margin:10px 0}
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+ul.plain{margin:6px 0;padding-left:18px;font-size:.88rem}
+footer{color:var(--muted);font-size:.78rem;text-align:center;padding:18px}
+label.f{display:block;font-size:.8rem;margin:8px 0 3px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Peta Tugas GPK</h1>
+  <p>Kecamatan Arcamanik &amp; Mandalajati, Kota Bandung · Tahun Ajaran 2026/2027 · ULD Dinas Pendidikan</p>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-tab="pdbk" aria-selected="true">Layanan PDBK</button>
+    <button role="tab" data-tab="pendampingan" aria-selected="false">Pendampingan Guru</button>
+    <button role="tab" data-tab="info" aria-selected="false">Informasi</button>
+  </nav>
+</header>
+<main>
+
+<!-- ============ LAYANAN PDBK ============ -->
+<section id="tab-pdbk">
+  <h2>Layanan PDBK</h2>
+  <p class="sub">Alur: deteksi dini → IAF (identifikasi &amp; asesmen fungsional) menghasilkan profil murid → rencana program adaptasi kurikulum / PPI oleh GPK. Hanya angka per sekolah; tidak ada nama murid.</p>
+  <div class="tiles" id="pdbkTiles"></div>
+  <div class="note"><b>Catatan data.</b> Angka total berasal dari rekap project (per 19–20 Des 2026). Angka per sekolah belum dimasukkan ke berkas ini: klik sekolah lalu isi di mode Edit. Sel kosong berarti <i>belum ada data</i>, bukan nol. Hasil deteksi dini dan IAF bukan diagnosis; hanya dasar layanan, rujukan, dan akomodasi.</div>
+  <div class="tools">
+    <select id="pdbkKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
+    <input type="search" id="pdbkQ" placeholder="Cari sekolah…">
+    <label style="font-size:.85rem"><input type="checkbox" id="editMode"> Mode Edit (GPK)</label>
+    <button class="btn alt" id="btnExport">Unduh CSV</button>
+  </div>
+  <div class="tablewrap"><table id="pdbkTable"></table></div>
+  <h3>Arti tiap tahap</h3>
+  <div class="card"><ul class="plain">
+    <li><b>Diskrining deteksi dini</b>: murid unik yang checklist deteksi dininya sudah terisi. Bukan jumlah yang terindikasi.</li>
+    <li><b>Teridentifikasi &amp; diasesmen (profil murid)</b>: murid yang sudah melalui IAF dan punya profil murid.</li>
+    <li><b>Rencana adaptasi kurikulum / PPI</b>: dokumen program murid berprofil (PPI atau RPP modifikasi) yang disusun GPK. Pelaksanaannya dipantau di semester 2.</li>
+  </ul></div>
+</section>
+
+<!-- ============ PENDAMPINGAN GURU ============ -->
+<section id="tab-pendampingan" hidden>
+  <h2>Pendampingan Guru</h2>
+  <p class="sub">Monitoring adaptasi kurikulum lewat Komunitas Belajar (Kombel) tiap sekolah: <b>Pre-learning → Collaborative learning → Post-learning</b>.</p>
+  <div class="tools">
+    <select id="pgKec"><option value="">Semua kecamatan</option><option>Arcamanik</option><option>Mandalajati</option></select>
+    <select id="pgStatus"><option value="">Negeri &amp; swasta</option><option>Negeri</option><option>Swasta</option></select>
+    <input type="search" id="pgQ" placeholder="Cari sekolah…">
+    <label style="font-size:.85rem"><input type="checkbox" id="editMode2"> Mode Edit (GPK)</label>
+  </div>
+  <div class="legend">
+    <span><span class="cell st-iaf">IAF</span> IAF</span>
+    <span><span class="cell st-kirim">Kirim</span> Pengiriman hasil</span>
+    <span><span class="cell st-sampai">Sampai</span> Penyampaian hasil</span>
+    <span><span class="cell st-tidak">Tidak</span> Tidak terkunjungi</span>
+    <span><span class="cell st-ada">Ada</span> Terkunjungi (rincian belum diisi)</span>
+    <span><span class="cell st-plan">Rencana</span> Rencana kunjungan</span>
+  </div>
+  <div class="tablewrap"><table id="pgTable"></table></div>
+  <p class="sub" style="margin-top:8px">Sep–Des 2026 = kunjungan yang sudah berjalan. Feb–Mei 2027 = rencana, sengaja dikosongkan; klik sel (Mode Edit) untuk mengisi. Juni–Juli tidak dihitung sebagai masa pendampingan lapangan. Klik nama sekolah untuk melihat timeline Kombel.</p>
+</section>
+
+<!-- ============ INFORMASI ============ -->
+<section id="tab-info" hidden>
+  <h2>Informasi</h2>
+  <p class="sub">Materi pre-learning, sumber literasi ULD, dan preview checklist deteksi dini.</p>
+
+  <h3>Preview checklist deteksi dini</h3>
+  <div class="linkgrid" id="checklists"></div>
+  <div class="note">Dua versi: <b>Google Drive</b> = diunduh dan dikerjakan manual; <b>Google Form</b> = dikerjakan digital, hasil masuk real-time. Tautan Drive diisi pada konstanta <code>CHECKLISTS</code> di berkas ini (belum tersedia).</div>
+
+  <h3>Materi pre-learning untuk guru</h3>
+  <div class="months" id="prelearning"></div>
+
+  <h3>Sumber literasi ULD</h3>
+  <div class="card"><ul class="plain">
+    <li>Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak bagi Peserta Didik Penyandang Disabilitas</li>
+    <li>Permendikdasmen Nomor 29 Tahun 2026 (salinan JDIH)</li>
+    <li>Panduan Penyelenggaraan Pendidikan Inklusif (Edisi Revisi 2026)</li>
+    <li>Panduan ULD dan Peran ULD</li>
+    <li>Konsep Pendidikan Inklusif (Modul 1) · Keberagaman Peserta Didik (Modul 3) · Akomodasi Kurikulum (Modul 5)</li>
+    <li>Bimtek SP3I: Transformasi (pseudo-inclusion), Peran &amp; Fungsi SP3I, Akomodasi Kurikulum</li>
+    <li>Instrumen IAF ULD: Membaca Permulaan &amp; Pemahaman (SD/SMP), Menulis Permulaan &amp; Pemahaman (SD/SMP), Berhitung SD, Kognitif Dasar</li>
+  </ul>
+  <p class="sub">Daftar judul sesuai berkas pada project. Tautan unduh dapat ditambahkan pada konstanta <code>LITERASI</code>.</p></div>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dhead"><h3 id="dTitle"></h3><button aria-label="Tutup" id="dClose">×</button></div><div class="dbody" id="dBody"></div></dialog>
+<footer>Peta Tugas GPK · data disimpan di peramban (localStorage) · tanpa nama murid · bukan alat diagnosis</footer>
+
+<script>
+/* ============================================================
+   DATA — ubah di sini. Kosong ("") = belum ada data, bukan nol.
+   kec: "Arcamanik" | "Mandalajati" | ""  (kosong = perlu dilengkapi)
+   ============================================================ */
+const CHECKLISTS=[
+ {id:"pondasi",judul:"Checklist Deteksi Dini – Fase Pondasi (TK/PAUD)",form:"https://bit.ly/ScreeningFasePondasi_ULD",drive:""},
+ {id:"sd",judul:"Checklist Deteksi Dini – Fase SD",form:"https://bit.ly/ScreeningFaseSD_ULD",drive:""},
+ {id:"d",judul:"Checklist Deteksi Dini – Fase D (SMP)",form:"https://bit.ly/ScreeningFaseD_ULD",drive:""}
+];
+const LITERASI=[]; // {judul,url}
+
+// Sekolah negeri yang namanya sudah tercatat. Lengkapi hingga 23 SDN/SMPN dan tambahkan swasta/TK lewat Mode Edit atau di sini.
+const SEKOLAH_AWAL=[
+ {id:"N01",nama:"SDN 244 Guruminda",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N02",nama:"SDN 226 Arcamanik Endah",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"N03",nama:"SDN 004 Cisaranten Kulon",kec:"Arcamanik",status:"Negeri",jenjang:"SD"},
+ {id:"N04",nama:"SDN 068 Sindanglaya",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N05",nama:"SDN 165 Jatihandap",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N06",nama:"SDN 243 Cicabe",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N07",nama:"SDN 174 Pasir Impun",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N08",nama:"SDN 198 Mekarjaya",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N09",nama:"SDN 057 Binaharapan",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N10",nama:"SDN 055 Jatihandap",kec:"",status:"Negeri",jenjang:"SD"},
+ {id:"N11",nama:"SDN 180 Prakarsa Nugraha",kec:"",status:"Negeri",jenjang:"SD"}
+];
+// Lima sekolah yang tercatat tidak terkunjungi Sep–Des 2026 (sumber: tab Realita Jadwal IAF)
+const TIDAK_TERKUNJUNGI=["N01","N02","N03","N04","N05"];
+
+const BULAN_LALU=[["2026-09","Sep"],["2026-10","Okt"],["2026-11","Nov"],["2026-12","Des"]];
+const BULAN_RENCANA=[["2027-02","Feb"],["2027-03","Mar"],["2027-04","Apr"],["2027-05","Mei"]];
+
+const MODUL={
+ "2027-02":{nama:"IAF / Identifikasi",
+  pre:["Baca Checklist Deteksi Dini (Pondasi / SD / Fase D)","Bahan: Konsep Pendidikan Inklusif & Keberagaman Peserta Didik","Isi checklist deteksi dini untuk murid yang dikhawatirkan gurunya"],
+  kombel:["Berlatih membaca hasil checklist & memilih instrumen IAF","Simulasi IAF (membaca, menulis, berhitung, kognitif dasar)"],
+  produk:["Daftar murid yang perlu IAF (inisial)","Jadwal IAF sekolah","Catatan hasil IAF awal"]},
+ "2027-03":{nama:"Akomodasi Kurikulum",
+  pre:["Baca Modul Akomodasi Kurikulum & Bimtek SP3I Akomodasi","Kenali bentuk: addisi, subtitusi, simplifikasi, omisi, adaptasi, modifikasi","Siapkan RPPM kelas yang sedang berjalan"],
+  kombel:["Menyusun RPPM yang diakomodasi dari profil murid","Menyusun draf PPI/PPIM"],
+  produk:["RPPM yang diakomodasi","Draf PPI/PPIM (hanya untuk murid berprofil)"]},
+ "2027-04":{nama:"Validasi Soal",
+  pre:["Bawa satu perangkat soal/asesmen yang dipakai guru","Tinjau akomodasi penilaian dari PPI"],
+  kombel:["Validasi soal dengan instrumen validasi","Merevisi soal agar sesuai akomodasi murid"],
+  produk:["Instrumen validasi soal terisi","Soal hasil revisi"]},
+ "2027-05":{nama:"e-Rapor & Monev SP3I",
+  pre:["Baca panduan pengisian e-Rapor untuk PDBK","Kumpulkan catatan capaian murid selama semester"],
+  kombel:["Latihan mengisi deskripsi capaian e-Rapor PDBK","Monev SP3I: refleksi pelaksanaan layanan inklusif"],
+  produk:["Deskripsi capaian e-Rapor PDBK (contoh)","Lembar monev SP3I","Rencana tindak lanjut sekolah"]}
+};
+const FASE=[["pre","Pre-learning","Materi dikerjakan guru sebelum Kombel"],["kombel","Collaborative learning","Kegiatan saat Kombel"],["produk","Post-learning","Produk Kombel & tindak lanjut"]];
+const STAT_LBL={iaf:"IAF",kirim:"Kirim",sampai:"Sampai",tidak:"Tidak",ada:"Ada",hadir:"Hadir",plan:"Rencana"};
+const STAT_OPT=["","iaf","sampai","kirim","ada","tidak","plan"];
+
+/* ================= STATE ================= */
+const KEY="petaTugasGPK.v1";
+let S=load();
+function load(){
+  try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.sekolah)return r}catch(e){}
+  const st={sekolah:SEKOLAH_AWAL.map(s=>({...s,dd:"",iaf:"",ppi:"",rpp:""})),jadwal:{},fase:{}};
+  TIDAK_TERKUNJUNGI.forEach(id=>BULAN_LALU.forEach(([b])=>{}));
+  SEKOLAH_AWAL.forEach(s=>{
+    BULAN_LALU.forEach(([b])=>{ if(TIDAK_TERKUNJUNGI.includes(s.id)) st.jadwal[s.id+"|"+b]="tidak" });
+  });
+  return st;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let EDIT=false;
+
+/* ================= TABS ================= */
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["pdbk","pendampingan","info"].forEach(t=>$("#tab-"+t).hidden=(t!==b.dataset.tab));
+});
+function setEdit(v){EDIT=v;$("#editMode").checked=v;$("#editMode2").checked=v;renderAll()}
+$("#editMode").onchange=e=>setEdit(e.target.checked);
+$("#editMode2").onchange=e=>setEdit(e.target.checked);
+
+/* ================= LAYANAN PDBK ================= */
+const sum=k=>S.sekolah.reduce((a,s)=>a+(Number(s[k])||0),0);
+const hasData=k=>S.sekolah.some(s=>s[k]!=="");
+function renderPdbk(){
+  const T=[
+   ["Sekolah dampingan SDN/SMPN","23","Arcamanik 11 · Mandalajati 12"],
+   ["Murid diskrining deteksi dini","2.541","18 dari 23 sekolah (rekap 19 Des 2026)"],
+   ["Murid berprofil (IAF)","62","hasil asesmen terisi, 14 sekolah punya data"],
+   ["Dokumen program murid berprofil","51 PPI · 11 RPP modifikasi","bukan tanda layanan sudah berjalan"]
+  ];
+  $("#pdbkTiles").innerHTML=T.map(t=>`<div class="card tile"><b>${t[1]}</b>${t[0]}<br><span>${t[2]}</span></div>`).join("");
+  const q=$("#pdbkQ").value.toLowerCase(),k=$("#pdbkKec").value;
+  const rows=S.sekolah.filter(s=>(!k||s.kec===k)&&s.nama.toLowerCase().includes(q));
+  const cell=(s,f)=>EDIT?`<input type="number" min="0" style="width:70px" data-id="${s.id}" data-f="${f}" value="${esc(s[f])}">`:(s[f]===""?'<span class="empty">–</span>':esc(s[f]));
+  $("#pdbkTable").innerHTML=`<tr><th>Sekolah</th><th>Kec.</th><th>Status</th><th>Diskrining deteksi dini</th><th>Teridentifikasi &amp; diasesmen (profil murid)</th><th>Dok. PPI</th><th>Dok. RPP modifikasi</th></tr>`+
+   rows.map(s=>`<tr><td>${esc(s.nama)}</td><td>${esc(s.kec)||'<span class="empty">perlu diisi</span>'}</td><td><span class="chip ${s.status==="Negeri"?"neg":"sw"}">${esc(s.status)}</span></td>
+    <td class="num">${cell(s,"dd")}</td><td class="num">${cell(s,"iaf")}</td><td class="num">${cell(s,"ppi")}</td><td class="num">${cell(s,"rpp")}</td></tr>`).join("")
+   +(rows.length?"":`<tr><td colspan=7 class="empty">Tidak ada sekolah.</td></tr>`);
+  $("#pdbkTable").querySelectorAll("input[data-id]").forEach(i=>i.onchange=()=>{
+    const s=S.sekolah.find(x=>x.id===i.dataset.id);s[i.dataset.f]=i.value;save()});
+}
+$("#pdbkQ").oninput=renderPdbk;$("#pdbkKec").onchange=renderPdbk;
+$("#btnExport").onclick=()=>{
+  const h=["id","nama","kecamatan","status","jenjang","diskrining","teridentifikasi_diasesmen","dok_ppi","dok_rpp_modifikasi"];
+  const csv=[h.join(",")].concat(S.sekolah.map(s=>[s.id,s.nama,s.kec,s.status,s.jenjang,s.dd,s.iaf,s.ppi,s.rpp].map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(","))).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="layanan-pdbk.csv";a.click();
+};
+
+/* ================= PENDAMPINGAN ================= */
+function chipFor(id,b,plan){
+  const v=S.jadwal[id+"|"+b]||"";
+  if(!v)return plan?`<span class="cell st-plan">${EDIT?"+":"·"}</span>`:`<span class="cell empty">${EDIT?"+":"·"}</span>`;
+  return `<span class="cell st-${v}">${STAT_LBL[v]}</span>`;
+}
+function renderPg(){
+  const q=$("#pgQ").value.toLowerCase(),k=$("#pgKec").value,st=$("#pgStatus").value;
+  const rows=S.sekolah.filter(s=>(!k||s.kec===k)&&(!st||s.status===st)&&s.nama.toLowerCase().includes(q));
+  const bl=BULAN_LALU.concat(BULAN_RENCANA);
+  let h=`<tr><th>Sekolah</th><th>Kec.</th><th>Status</th>${BULAN_LALU.map(b=>`<th>${b[1]} '26</th>`).join("")}${BULAN_RENCANA.map(b=>`<th style="background:#dbe6fb">${b[1]} '27</th>`).join("")}</tr>`;
+  h+=rows.map(s=>`<tr class="sch" data-id="${s.id}"><td><b>${esc(s.nama)}</b></td><td>${esc(s.kec)||'<span class="empty">–</span>'}</td><td><span class="chip ${s.status==="Negeri"?"neg":"sw"}">${esc(s.status)}</span></td>`+
+    bl.map(([b],i)=>`<td class="num" data-cell="${s.id}|${b}">${chipFor(s.id,b,i>=4)}</td>`).join("")+`</tr>`).join("");
+  $("#pgTable").innerHTML=h+(rows.length?"":`<tr><td colspan=11 class="empty">Tidak ada sekolah.</td></tr>`);
+  $("#pgTable").querySelectorAll("tr.sch").forEach(tr=>tr.onclick=e=>{
+    const td=e.target.closest("td[data-cell]");
+    if(EDIT&&td){e.stopPropagation();cycle(td.dataset.cell);return}
+    openSchool(tr.dataset.id);
+  });
+}
+function cycle(key){
+  const cur=S.jadwal[key]||"";const i=STAT_OPT.indexOf(cur);
+  const n=STAT_OPT[(i+1)%STAT_OPT.length];
+  if(n)S.jadwal[key]=n;else delete S.jadwal[key];
+  save();renderPg();
+}
+$("#pgQ").oninput=renderPg;$("#pgKec").onchange=renderPg;$("#pgStatus").onchange=renderPg;
+
+let curSchool=null,curMonth="2027-02";
+function openSchool(id){curSchool=S.sekolah.find(s=>s.id===id);curMonth="2027-02";renderSchool();$("#dlg").showModal()}
+function renderSchool(){
+  const s=curSchool,m=MODUL[curMonth];
+  $("#dTitle").textContent=s.nama+" · "+s.status+(s.kec?" · "+s.kec:"");
+  const tl=BULAN_RENCANA.map(([b,l])=>`<button data-m="${b}" aria-pressed="${b===curMonth}">${l} 2027 · ${MODUL[b].nama}</button>`).join("");
+  const body=FASE.map(([f,judul,ket])=>{
+    const key=s.id+"|"+curMonth+"|"+f;const done=S.fase[key]||"";
+    const isProduk=f!=="pre";
+    return `<div class="phase"><h4>${judul}</h4><div class="sub" style="margin:0 0 6px;font-size:.75rem">${ket}</div>
+      <ul>${(f==="pre"?m.pre:f==="kombel"?m.kombel:m.produk).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="state"><label style="font-size:.8rem"><select data-k="${key}" ${EDIT?"":"disabled"}>
+        ${[["","Belum"],["jalan","Sedang berjalan"],["selesai","Selesai"]].map(([v,l])=>`<option value="${v}" ${v===done?"selected":""}>${l}</option>`).join("")}</select></label></div></div>`}).join("");
+  const feb=chipFor(s.id,curMonth,true);
+  $("#dBody").innerHTML=`<p class="sub">Timeline monitoring adaptasi kurikulum per bulan. Kunjungan bulan ini: ${feb}. Isi kolom ditandai sebagai <i>draf rancangan</i> dari 4 modul program.</p>
+   <div class="timeline">${tl}</div><h3 style="margin-top:0">${m.nama}</h3><div class="phases">${body}</div>
+   ${s.status==="Swasta"||s.jenjang==="TK"?'<div class="note">Sekolah swasta/TK didampingi GPK secara jarak jauh dan dipetakan datanya; tidak termasuk target kunjungan.</div>':""}
+   <div class="note">Akomodasi kurikulum hanya untuk murid yang sudah punya hasil identifikasi dan asesmen fungsional.</div>`;
+  $("#dBody").querySelectorAll(".timeline button").forEach(b=>b.onclick=()=>{curMonth=b.dataset.m;renderSchool()});
+  $("#dBody").querySelectorAll("select[data-k]").forEach(sel=>sel.onchange=()=>{
+    if(sel.value)S.fase[sel.dataset.k]=sel.value;else delete S.fase[sel.dataset.k];save()});
+}
+$("#dClose").onclick=()=>$("#dlg").close();
+
+/* ================= INFORMASI ================= */
+function renderInfo(){
+  $("#checklists").innerHTML=CHECKLISTS.map(c=>`<div class="card"><b>${esc(c.judul)}</b>
+   <div class="links">
+    <a class="btn alt" ${c.drive?`href="${esc(c.drive)}" target="_blank" rel="noopener"`:`aria-disabled="true"`}>Google Drive · unduh &amp; isi manual</a>
+    <a class="btn" href="${esc(c.form)}" target="_blank" rel="noopener">Google Form · isi digital</a></div>
+   <div class="sub" style="margin:8px 0 0">${esc(c.form.replace("https://",""))}</div></div>`).join("");
+  $("#prelearning").innerHTML=BULAN_RENCANA.map(([b,l])=>`<div class="card"><b>${l} 2027 · ${MODUL[b].nama}</b><ul class="plain">${MODUL[b].pre.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+}
+
+function renderAll(){renderPdbk();renderPg();renderInfo()}
+renderAll();
+</script>
+</body>
+</html>
