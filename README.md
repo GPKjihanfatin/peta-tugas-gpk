@@ -19,5 +19,4 @@ Halaman ini hanya untuk pemetaan dan dokumentasi layanan, bukan alat diagnosis. 
 
 ## Cara memperbarui data
 
-- **Lewat halaman (Mode Edit):** centang *Mode Edit (GPK)* lalu isi angka layanan atau klik sel bulan untuk mengganti status. Perubahan disimpan di peramban (localStorage) pada perangkat yang sama, jadi tidak terlihat di perangkat lain dan hilang bila data situs dihapus. Gunakan unduhan CSV untuk mencadangkan.
-- **Lewat kode (data awal untuk semua pengunjung):** ubah konstanta `SEKOLAH_AWAL`, `TIDAK_TERKUNJUNGI`, dan `JADWAL_LALU` di `index.html`. Setelah mengubah data awal, naikkan nomor versi pada `KEY` (saat ini `petaTugasGPK.v2`) agar peramban yang sudah menyimpan data lama memuat data baru.
+Halaman ini hanya untuk dilihat, tanpa fitur edit. Pendataan dilakukan di Google Sheets sumber utama (*Monitoring Akomodasi Kurikulum ULD 2026/2027*), dan data murid berprofil serta PPI/adaptasi kurikulum ada di Google Drive *LAYANAN GPK 2026/2027*. Untuk memperbarui halaman, ubah konstanta `SEKOLAH_AWAL` (angka per sekolah), `TIDAK_TERKUNJUNGI`, dan `JADWAL_LALU` di `index.html`. Hanya angka agregat yang boleh dimasukkan, tanpa nama atau inisial murid.
